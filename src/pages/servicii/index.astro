@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import Icon from '../../components/Icon.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -24,28 +25,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <section class="grid md:grid-cols-2 gap-8 mb-16">
       <a href={`${base}/servicii/instalatii-electrice-complete/`} class="group bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-lg hover:border-blue-200 transition-all">
-        <div class="text-3xl mb-4">🏠</div>
+        <Icon name="home" class="w-8 h-8 mb-4 text-brand-700" />
         <h2 class="text-xl font-bold text-blue-700 mb-3 group-hover:text-blue-800">Instalații Electrice Complete</h2>
         <p class="text-slate-600 text-sm leading-relaxed">Proiectare și execuție instalații electrice pentru case noi, renovări și spații comerciale. Conform normativului I7, cu materiale premium.</p>
         <span class="inline-block mt-4 text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">Detalii →</span>
       </a>
 
       <a href={`${base}/servicii/tablouri-electrice-schneider/`} class="group bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-lg hover:border-blue-200 transition-all">
-        <div class="text-3xl mb-4">⚡</div>
+        <Icon name="panel" class="w-8 h-8 mb-4 text-brand-700" />
         <h2 class="text-xl font-bold text-blue-700 mb-3 group-hover:text-blue-800">Tablouri Electrice Schneider</h2>
         <p class="text-slate-600 text-sm leading-relaxed">Montaj și configurare tablouri electrice cu aparataj Schneider Electric. Protecții RCD, SPD și disjunctoare calibrate corect.</p>
         <span class="inline-block mt-4 text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">Detalii →</span>
       </a>
 
       <a href={`${base}/servicii/panouri-fotovoltaice/`} class="group bg-emerald-50 p-8 rounded-2xl border border-emerald-100 hover:shadow-lg hover:border-emerald-200 transition-all">
-        <div class="text-3xl mb-4">☀️</div>
+        <Icon name="sun" class="w-8 h-8 mb-4 text-solar-700" />
         <h2 class="text-xl font-bold text-emerald-700 mb-3 group-hover:text-emerald-800">Panouri Fotovoltaice</h2>
         <p class="text-slate-600 text-sm leading-relaxed">Sisteme fotovoltaice proiectate cu software profesional. Devii prosumator și economisești mii de lei anual pe factura de curent.</p>
         <span class="inline-block mt-4 text-emerald-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">Detalii →</span>
       </a>
 
       <a href={`${base}/servicii/verificare-pram/`} class="group bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:shadow-lg hover:border-blue-200 transition-all">
-        <div class="text-3xl mb-4">📋</div>
+        <Icon name="shield" class="w-8 h-8 mb-4 text-brand-700" />
         <h2 class="text-xl font-bold text-blue-700 mb-3 group-hover:text-blue-800">Verificare PRAM</h2>
         <p class="text-slate-600 text-sm leading-relaxed">Buletin de verificare PRAM obligatoriu pentru recepția construcțiilor, vânzarea imobilelor și asigurări. Aparatură profesională calibrată.</p>
         <span class="inline-block mt-4 text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">Detalii →</span>

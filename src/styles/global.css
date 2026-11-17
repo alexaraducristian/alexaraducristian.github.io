@@ -1,32 +1,146 @@
 @import "tailwindcss";
 
-/* AlexaVolt design tokens (Tailwind v4)
-   - brand  = albastru (încredere / brand)
-   - urgent = portocaliu-roșu (acțiune urgentă: apel / urgențe)
-   - solar  = verde (strict fotovoltaice / eco)
-   - wa     = verde WhatsApp real
-*/
 @theme {
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
-
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --color-brand-50: #eef5f1;
+  --color-brand-100: #daeae1;
+  --color-brand-200: #b7d6c6;
+  --color-brand-300: #83b9a2;
+  --color-brand-400: #60a88b;
+  --color-brand-500: #218366;
+  --color-brand-600: #11664f;
+  --color-brand-700: #064e43;
+  --color-brand-800: #083f37;
+  --color-brand-900: #07352f;
+  --color-gold: #f4be32;
+  --color-canvas: #f7f8f5;
+  --color-ink: #18221f;
   --color-urgent-50: #fff7ed;
   --color-urgent-100: #ffedd5;
+  --color-urgent-200: #fed7aa;
   --color-urgent-500: #f97316;
-  --color-urgent-600: #ea580c;
-  --color-urgent-700: #c2410c;
+  --color-urgent-600: #c2410c;
+  --color-urgent-700: #9a3412;
+  --color-solar-50: #f4f7e9;
+  --color-solar-100: #e7edd1;
+  --color-solar-600: #537333;
+  --color-solar-700: #3e5924;
+  --color-wa: #167347;
+  --color-wa-dark: #105a37;
 
-  --color-solar-50: #ecfdf5;
-  --color-solar-100: #d1fae5;
-  --color-solar-600: #059669;
-  --color-solar-700: #047857;
+  /* Keep existing service and article utilities aligned with the shared brand. */
+  --color-blue-50: var(--color-brand-50);
+  --color-blue-100: var(--color-brand-100);
+  --color-blue-200: var(--color-brand-200);
+  --color-blue-300: var(--color-brand-300);
+  --color-blue-400: var(--color-brand-400);
+  --color-blue-500: var(--color-brand-500);
+  --color-blue-600: var(--color-brand-600);
+  --color-blue-700: var(--color-brand-700);
+  --color-blue-800: var(--color-brand-800);
+  --color-blue-900: var(--color-brand-900);
+}
 
-  --color-wa: #25d366;
-  --color-wa-dark: #1ebe5a;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+  body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 5px; }
+  ::selection { background: #f4be3280; color: var(--color-brand-900); }
+}
+
+.site-container { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: .6rem; color: var(--color-brand-700); font-size: .73rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 1.6rem; height: 2px; background: var(--color-gold); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.25rem; padding: .85rem 1.4rem; border: 1px solid transparent; border-radius: .65rem; font-size: .92rem; font-weight: 650; line-height: 1.3; text-decoration: none; transition: background .2s, border-color .2s; }
+.button svg { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+.button-primary { background: var(--color-brand-700); color: white; }
+.button-primary:hover { background: var(--color-brand-900); }
+.button-secondary { border-color: #bccbc3; color: var(--color-brand-700); background: transparent; }
+.button-secondary:hover { border-color: var(--color-brand-700); background: var(--color-brand-50); }
+.button-gold { background: var(--color-gold); color: var(--color-brand-900); }
+.button-gold:hover { background: #ffcf52; }
+.text-link { display: inline-flex; align-items: center; gap: .65rem; color: var(--color-brand-700); font-size: .92rem; font-weight: 650; text-decoration: none; }
+.text-link:hover { text-decoration: underline; text-underline-offset: .3em; }
+.text-link svg { width: 1.1rem; height: 1.1rem; }
+.utility-bar { background: var(--color-brand-900); color: #e0ece5; font-size: .73rem; }
+.utility-inner { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; }
+.utility-inner > span, .utility-inner a { display: inline-flex; align-items: center; gap: .4rem; }
+.utility-inner svg { width: .9rem; height: .9rem; color: var(--color-gold); }
+.utility-inner a { text-decoration: none; }
+.utility-inner a:hover { text-decoration: underline; }
+.utility-inner strong { font-weight: 650; color: white; }
+.utility-hours { opacity: .8; }
+.site-header { position: sticky; top: 0; z-index: 50; background: #f7f8f5f5; border-bottom: 1px solid #dfe6df; backdrop-filter: blur(12px); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.5rem; }
+.brand-link { display: inline-flex; flex-shrink: 0; }
+.brand-link img { width: 12.5rem; height: 4rem; object-fit: contain; }
+.desktop-nav { display: flex; gap: 1.7rem; }
+.desktop-nav a { position: relative; padding-block: .7rem; color: #46564e; font-weight: 600; font-size: .88rem; text-decoration: none; }
+.desktop-nav a:hover, .desktop-nav a[aria-current] { color: var(--color-brand-700); }
+.desktop-nav a[aria-current]::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--color-brand-700); }
+.header-quote { min-height: 2.8rem; padding: .7rem 1rem; }
+.menu-button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid #d4dfd7; border-radius: .6rem; color: var(--color-brand-700); background: transparent; }
+.header-inner > .menu-button { display: none; }
+.menu-open { overflow: hidden; }
+.mobile-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(23rem, 92vw); max-width: none; height: 100dvh; max-height: none; padding: 1.5rem; border: 0; background: var(--color-canvas); color: var(--color-ink); overflow-y: auto; }
+.mobile-drawer::backdrop { background: #072b25a6; }
+.drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.mobile-drawer nav a { display: flex; align-items: center; justify-content: space-between; padding: .85rem 0; border-bottom: 1px solid #dce5dd; font-size: 1.2rem; font-weight: 600; text-decoration: none; }
+.mobile-drawer nav a[aria-current] { color: var(--color-brand-600); }
+.drawer-secondary { display: grid; gap: .9rem; padding-block: 1.5rem; font-size: .9rem; color: #52635a; }
+.mobile-drawer > .button { width: 100%; }
+.drawer-phone { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: 1.25rem 0; font-weight: 650; }
+.site-footer { margin-top: 5rem; padding-block: 4rem 1.5rem; background: var(--color-brand-900); color: #c1d5ca; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
+.footer-brand { font-size: 1.8rem; color: white; font-weight: 750; letter-spacing: -.05em; }
+.footer-brand span { color: var(--color-gold); }
+.footer-intro p { max-width: 21rem; font-size: .9rem; line-height: 1.8; margin-block: 1rem; }
+.footer-grid h2 { color: white; font-size: .9rem; font-weight: 650; margin-bottom: 1.2rem; }
+.footer-grid ul { display: grid; gap: .85rem; font-size: .85rem; }
+.site-footer a:hover { color: white; text-decoration: underline; text-underline-offset: .25em; }
+.footer-contact { display: inline-flex; gap: .6rem; align-items: center; color: white; }
+.footer-contact svg { width: 1rem; }
+.footer-bottom { border-top: 1px solid #ffffff24; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; }
+.contact-dock { display: none; }
+.desktop-whatsapp { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 45; display: flex; gap: .6rem; align-items: center; background: var(--color-wa); color: white; border-radius: 2rem; padding: .9rem 1.2rem; font-size: .85rem; font-weight: 650; box-shadow: 0 4px 20px #07352f20; }
+.desktop-whatsapp:hover { background: var(--color-wa-dark); }
+.cookie-banner { position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 80; width: min(27rem, calc(100% - 3rem)); padding: 1.3rem; background: white; color: var(--color-ink); border: 1px solid #d5dfd6; border-radius: 1rem; box-shadow: 0 8px 40px #07352f26; }
+.cookie-banner[hidden] { display: none; }
+.cookie-banner h2 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+.cookie-banner p { font-size: .8rem; color: #52635a; line-height: 1.6; }
+.cookie-actions { display: flex; gap: .75rem; margin-top: 1rem; }
+.cookie-actions .button { min-height: 2.75rem; padding: .65rem 1rem; font-size: .8rem; flex: 1; }
+
+@media (max-width: 63.99rem) {
+  .desktop-nav, .header-quote { display: none; }
+  .header-inner > .menu-button { display: inline-flex; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr; }
+}
+@media (max-width: 47.99rem) {
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  .site-container { width: min(100% - 2.5rem, 76rem); }
+  .utility-inner { justify-content: center; padding-block: .55rem; }
+  .utility-inner > span { display: none; }
+  .utility-inner a { font-size: .72rem; }
+  .header-inner { min-height: 4.5rem; }
+  .brand-link img { width: 10rem; height: 3.2rem; }
+  .site-footer { margin-top: 3rem; padding-top: 3rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+  .footer-intro { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; line-height: 1.7; }
+  .contact-dock { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; padding-bottom: env(safe-area-inset-bottom); background: white; z-index: 60; border-top: 1px solid #d4dfd7; }
+  .contact-dock a { min-height: 4.25rem; display: flex; align-items: center; justify-content: center; gap: .6rem; font-size: .9rem; font-weight: 650; }
+  .contact-dock a:first-child { background: var(--color-urgent-600); color: white; }
+  .contact-dock a:last-child { background: var(--color-wa); color: white; }
+  .contact-dock svg { width: 1.2rem; height: 1.2rem; }
+  .desktop-whatsapp { display: none; }
+  .cookie-banner { left: 1rem; width: calc(100% - 2rem); bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

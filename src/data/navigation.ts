@@ -3,12 +3,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export const headerData = {
   links: [
-    { text: '🏠 Acasă', href: `${base}/` },
-    { text: '🛠️ Servicii', href: `${base}/servicii/` },
-    { text: '☀️ Fotovoltaice', href: `${base}/servicii/panouri-fotovoltaice/` },
-    { text: '📂 Portofoliu', href: `${base}/portofoliu/` },
-    { text: '📚 Ghid Practic', href: `${base}/articole/` },
-    { text: '❓ FAQ', href: `${base}/intrebari-frecvente/` },
-    { text: '📞 Contact', href: `${base}/contact/` },
+    { text: 'Servicii', href: `${base}/servicii/` },
+    { text: 'Fotovoltaice', href: `${base}/servicii/panouri-fotovoltaice/` },
+    { text: 'Lucrări', href: `${base}/portofoliu/` },
+    { text: 'Despre noi', href: `${base}/despre-noi/` },
+    { text: 'Contact', href: `${base}/contact/` },
   ],
 };

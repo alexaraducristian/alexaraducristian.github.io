@@ -2,10 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import Icon from '../components/Icon.astro';
 import { Image } from 'astro:assets';
-
-// Importuri imagini
-import tablouSchneider from '../assets/images/tablou-electric.jpg';
+import tablouElectric from '../assets/images/tablou-electric.jpg';
 import invertorApp from '../assets/images/invertor-app.jpg';
 import tablouNoark from '../assets/images/portofoliu-tablou-electric-2.jpeg';
 import sistemHuawei from '../assets/images/portofoliu-tablou-electric-5-plus-invertor.jpeg';
@@ -15,120 +14,105 @@ import foto1 from '../assets/images/portofoliu-fotovoltaice-1.jpg';
 import foto2 from '../assets/images/portofoliu-fotovoltaice-2.jpg';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-// Organizare Proiecte pe Categorii
-const proiecteFotovoltaice = [
-  { src: foto1, alt: "Sistem fotovoltaic rezidențial montat de AlexaVolt electrician Iași", descriere: "Sistem rezidențial" },
-  { src: foto2, alt: "Panouri solare pe acoperiș - montaj profesional AlexaVolt Iași", descriere: "Sistem rezidențial" },
-  { src: invertorApp, alt: "Monitorizare producție solară Huawei FusionSolar - AlexaVolt Iași", descriere: "Monitorizare Smart Energy" },
-  { src: sistemHuawei, alt: "Invertor hibrid Huawei și tablou DC instalat de AlexaVolt", descriere: "Centrală Huawei" }
-];
-
-const proiecteElectrice = [
-  { src: tablouSchneider, alt: "Tablou electric Schneider montat profesional de electrician autorizat ANRE Iași", descriere: "Tablou Sigurante Schneider" },
-  { src: tablouNoark, alt: "Tablou electric Noark cu protecții moderne - AlexaVolt Iași", descriere: "Sistem Noark" },
-  { src: tablouDetaliu, alt: "Management cablaj premium în tablou electric - sertizare profesională", descriere: "Management Cablaj Premium" },
-  { src: presetupeImg, alt: "Montaj tablou electric exterior IP65 etanș - AlexaVolt electrician Iași", descriere: "Protecție IP65" }
+const categories = [
+  {
+    id: 'panouri-fotovoltaice',
+    label: 'Energie pentru viitor',
+    title: 'Sisteme fotovoltaice',
+    projects: [
+      { src: foto1, alt: 'Panouri fotovoltaice montate la sol de AlexaVolt', title: 'Sistem fotovoltaic rezidențial', description: 'Panouri fotovoltaice pe structură la sol.' },
+      { src: foto2, alt: 'Structură de susținere a panourilor fotovoltaice', title: 'Structură și montaj', description: 'Detaliu al structurii de susținere și al montajului panourilor.' },
+      { src: invertorApp, alt: 'Monitorizare producție solară Huawei FusionSolar', title: 'Monitorizare Smart Energy', description: 'Producția sistemului, urmărită prin aplicația Huawei FusionSolar.' },
+      { src: sistemHuawei, alt: 'Invertor Huawei și tablou de protecție instalate de AlexaVolt', title: 'Invertor și protecții Huawei', description: 'Integrarea invertorului cu tabloul de protecție al sistemului.' },
+    ],
+  },
+  {
+    id: 'tablouri-electrice',
+    label: 'Atenție la fiecare conexiune',
+    title: 'Tablouri și instalații',
+    projects: [
+      { src: tablouElectric, alt: 'Tablou electric cu protecții și contor de energie', title: 'Protecție și distribuție', description: 'Echipamente de protecție și măsurare într-un tablou electric.' },
+      { src: tablouNoark, alt: 'Tablou electric cu aparataj Noark și senzor de putere', title: 'Aparataj și monitorizare', description: 'Protecții, senzor de putere și conexiuni organizate.' },
+      { src: tablouDetaliu, alt: 'Organizarea cablurilor într-un tablou electric', title: 'Detaliu de cablaj', description: 'Conductoare organizate în canale și conexiuni cu terminale sertizate.' },
+      { src: presetupeImg, alt: 'Intrări de cablu și presetupe la un tablou electric exterior', title: 'Detalii de montaj exterior', description: 'Intrări de cablu și etanșare la nivelul tabloului.' },
+    ],
+  },
 ];
 ---
 
-<Layout title="Proiecte Realizate | AlexaVolt Portofoliu" description="Portofoliu AlexaVolt: tablouri electrice Schneider, sisteme fotovoltaice Huawei și instalații realizate profesional în zona Iași.">
+<Layout title="Proiecte Realizate | AlexaVolt Portofoliu" description="Portofoliu AlexaVolt: tablouri electrice, sisteme fotovoltaice Huawei și instalații realizate în zona Iași. Descoperă detaliile lucrărilor noastre.">
   <Header />
-
-  <main class="max-w-7xl mx-auto px-6 py-12 font-sans text-slate-800">
-
+  <main id="main-content" tabindex="-1" class="site-container portfolio-page">
     <Breadcrumb pagina="Portofoliu" />
-    
-    <section class="mb-20 text-center">
-      <h1 class="text-4xl md:text-6xl font-black text-slate-900 mb-6 uppercase tracking-tighter">
-        Proiecte <span class="text-blue-600">Realizate</span>
-      </h1>
-      <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-medium">
-        Echipa noastră pune accent pe siguranță, eficiență și o execuție tehnică ireproșabilă.
-      </p>
+    <section class="portfolio-intro">
+      <span class="eyebrow">Din lucrările AlexaVolt</span>
+      <h1>Calitatea se vede<br /><span>în detalii.</span></h1>
+      <p>Fotografii din proiectele noastre: instalații electrice, tablouri și sisteme fotovoltaice. Vezi cum arată munca din spatele unei instalații.</p>
+      <nav class="portfolio-filters" aria-label="Categorii de lucrări">
+        <a class="button button-secondary" href="#panouri-fotovoltaice"><Icon name="sun" /> Fotovoltaice</a>
+        <a class="button button-secondary" href="#tablouri-electrice"><Icon name="panel" /> Tablouri electrice</a>
+      </nav>
     </section>
-
-    <!-- Standarde de Execuție - mutat în top -->
-    <section class="mb-20 bg-slate-50 border border-slate-200 rounded-[2.5rem] p-8 md:p-14">
-      <h2 class="text-2xl md:text-3xl font-black mb-10 text-center uppercase tracking-wide text-slate-900">
-        Standarde de Execuție <span class="text-blue-600">AlexaVolt</span>
-      </h2>
-      <div class="grid md:grid-cols-3 gap-8 text-center">
-          <a href={`${base}/articole/cum-sa-alegi-un-tablou-electric/`} class="space-y-3 group p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all">
-              <div class="text-4xl">🛡️</div>
-              <h4 class="text-xl font-bold text-blue-700 group-hover:text-blue-900 transition-colors">IP65 / IP67</h4>
-              <p class="text-slate-600 text-sm">Etanșeitate absolută pentru toate montajele exterioare.</p>
-              <p class="text-blue-600 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Află mai multe →</p>
-          </a>
-          <a href={`${base}/articole/sertizare-terminale-greseli/`} class="space-y-3 group p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all">
-              <div class="text-4xl">⚙️</div>
-              <h4 class="text-xl font-bold text-blue-700 group-hover:text-blue-900 transition-colors">Sertizare Pro</h4>
-              <p class="text-slate-600 text-sm">Terminalele sunt sertizate mecanic pentru a elimina riscul contactelor imperfecte.</p>
-              <p class="text-blue-600 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Află mai multe →</p>
-          </a>
-          <a href={`${base}/articole/protectie-dc-fotovoltaice/`} class="space-y-3 group p-6 rounded-2xl hover:bg-white hover:shadow-lg transition-all">
-              <div class="text-4xl">📊</div>
-              <h4 class="text-xl font-bold text-blue-700 group-hover:text-blue-900 transition-colors">Management DC/AC</h4>
-              <p class="text-slate-600 text-sm">Separare fizică strictă între circuitele de curent continuu și alternativ.</p>
-              <p class="text-blue-600 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Află mai multe →</p>
-          </a>
+    {categories.map((category) => (
+      <section id={category.id} class="portfolio-category" aria-labelledby={`${category.id}-title`}>
+        <span class="eyebrow">{category.label}</span>
+        <h2 id={`${category.id}-title`}>{category.title}</h2>
+        <div class="portfolio-grid">
+          {category.projects.map((project) => (
+            <figure class="portfolio-project">
+              <Image src={project.src} alt={project.alt} widths={[480, 720, 1000]} sizes="(max-width: 767px) calc(100vw - 40px), 46vw" width={1000} height={750} fit="cover" loading="lazy" />
+              <figcaption><h3>{project.title}</h3><p>{project.description}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+    <section class="portfolio-standards" aria-labelledby="standards-title">
+      <span class="eyebrow">Dincolo de fotografie</span>
+      <h2 id="standards-title">Înțelege detaliile care contează.</h2>
+      <div>
+        <a href={`${base}/articole/cum-sa-alegi-un-tablou-electric/`}><Icon name="shield" /><span>Cum alegi un tablou electric</span><Icon name="arrow" /></a>
+        <a href={`${base}/articole/sertizare-terminale-greseli/`}><Icon name="panel" /><span>De ce contează sertizarea</span><Icon name="arrow" /></a>
+        <a href={`${base}/articole/protectie-dc-fotovoltaice/`}><Icon name="sun" /><span>Protecții pentru fotovoltaice</span><Icon name="arrow" /></a>
       </div>
     </section>
-
-    <div class="space-y-32">
-      
-      <section id="panouri-fotovoltaice">
-        <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-12 border-l-[12px] border-emerald-500 pl-6 uppercase tracking-tight">
-          ☀️ Sisteme Fotovoltaice
-        </h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {proiecteFotovoltaice.map((item) => (
-            <div class="group relative overflow-hidden rounded-[2.5rem] bg-slate-100 shadow-2xl transition-all duration-500 hover:-translate-y-3">
-              <Image 
-                src={item.src} 
-                alt={item.alt}
-                class="w-full h-[450px] object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-emerald-900/90 via-emerald-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-10">
-                <p class="text-white font-black text-2xl uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  {item.descriere}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="tablouri-electrice">
-        <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-12 border-l-[12px] border-blue-600 pl-6 uppercase tracking-tight">
-          ⚡ Tablouri & Instalații
-        </h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {proiecteElectrice.map((item) => (
-            <div class="group relative overflow-hidden rounded-[2.5rem] bg-slate-100 shadow-2xl transition-all duration-500 hover:-translate-y-3">
-              <Image 
-                src={item.src} 
-                alt={item.alt}
-                class="w-full h-[450px] object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-blue-900/90 via-blue-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-10">
-                <p class="text-white font-black text-2xl uppercase tracking-widest translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  {item.descriere}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-    </div>
-
-    <section class="mt-32 text-center pb-20">
-      <a href={`${base}/contact/`} class="inline-block bg-blue-600 text-white px-12 py-6 rounded-2xl text-2xl font-black uppercase tracking-tighter hover:bg-blue-700 hover:scale-105 transition-all shadow-2xl shadow-blue-200">
-        Vrei un sistem similar? Contactează-ne!
-      </a>
+    <section class="portfolio-cta">
+      <h2>Un proiect asemănător?</h2>
+      <p>Discutăm despre soluția potrivită pentru tine.</p>
+      <a class="button button-primary" href={`${base}/contact/#solicita-oferta`}>Cere deviz gratuit <Icon name="arrow" /></a>
     </section>
   </main>
 </Layout>
+
+<style>
+  .portfolio-page { padding-top: 2rem; }
+  .portfolio-intro { max-width: 42rem; padding-block: 2rem 4rem; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; letter-spacing: -.05em; line-height: 1.1; margin-block: 1.1rem 1.5rem; }
+  h1 span { color: var(--color-brand-700); }
+  .portfolio-intro > p { font-size: 1rem; color: #59685f; line-height: 1.8; max-width: 36rem; }
+  .portfolio-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .portfolio-category { padding-block: 1rem 4rem; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.035em; font-weight: 600; margin-block: .8rem 1.75rem; line-height: 1.2; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .portfolio-project { overflow: hidden; border-radius: .9rem; border: 1px solid #dce5dc; background: white; }
+  .portfolio-project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { padding: 1.5rem; }
+  h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+  figcaption p { font-size: .85rem; line-height: 1.8; color: #59685f; margin-top: .5rem; }
+  .portfolio-standards { border-block: 1px solid #dce5dc; padding-block: 2.5rem; }
+  .portfolio-standards > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .portfolio-standards a { display: flex; align-items: center; gap: .7rem; font-size: .85rem; color: var(--color-brand-700); min-height: 3rem; }
+  .portfolio-standards a:hover { text-decoration: underline; }
+  .portfolio-standards svg { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+  .portfolio-standards a svg:last-child { margin-left: auto; width: 1rem; }
+  .portfolio-cta { padding-top: 4rem; text-align: center; }
+  .portfolio-cta h2 { margin-bottom: .75rem; }
+  .portfolio-cta p { color: #59685f; margin-bottom: 1.5rem; }
+  @media (max-width: 47.99rem) {
+    .portfolio-grid, .portfolio-standards > div { grid-template-columns: 1fr; gap: 1.25rem; }
+    .portfolio-intro { padding-block: 1.5rem 3rem; }
+    .portfolio-filters .button { padding-inline: 1rem; font-size: .8rem; }
+    .portfolio-category { padding-bottom: 3rem; }
+    figcaption { padding: 1.2rem; }
+  }
+</style>

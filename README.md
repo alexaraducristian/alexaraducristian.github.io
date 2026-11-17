@@ -1,33 +1,16 @@
-# Astro Starter Kit: Basics
+# AlexaVolt
 
+Static Astro website for [alexavolt.ro](https://www.alexavolt.ro/).
 
-```sh
-npm create astro@latest -- --template basics
-```
+## Design and content
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+- Shared colours, typography, buttons, responsive navigation and contact controls live in [global.css](src/styles/global.css). Existing blue Tailwind utilities map to the green brand palette so articles and service pages stay consistent.
+- [Header](src/components/Header.astro), [Footer](src/components/Footer.astro) and [Layout](src/layouts/Layout.astro) are shared across pages. Primary navigation is defined in [navigation.ts](src/data/navigation.ts); guides, FAQs and prices remain available in the footer and mobile menu.
+- Use the typed [Icon](src/components/Icon.astro) component for decorative line icons. Controls still need visible labels or accessible names.
+- The [homepage](src/pages/index.astro) features existing project photography, services, credentials, the working process and coverage. Keep photo descriptions accurate; add customer reviews only when genuine, approved content and a verifiable source are available.
+- The quote CTAs link to the form on the [contact page](src/pages/contact.astro). It keeps the existing Formspree endpoint; do not submit test enquiries to the live service.
+- Analytics loads only after explicit acceptance. Cookie preferences can be reopened in the footer. The consent card sits above the mobile contact bar.
+- Respect reduced-motion preferences and retain visible keyboard focus. Mobile navigation uses a native modal dialog for focus containment and Escape dismissal.
 
 ## 🧞 Commands
 
@@ -42,6 +25,6 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## Design validation
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Run `npm run build`, then check the homepage, contact page and portfolio at narrow mobile, tablet and desktop widths. Verify that the hero quote button is visible without scrolling on a typical phone after cookie dismissal, navigation works by keyboard, project images load, anchor links resolve, and the cookie card does not overlap the mobile call/WhatsApp bar.

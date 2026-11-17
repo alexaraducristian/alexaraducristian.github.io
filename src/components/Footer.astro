@@ -1,46 +1,48 @@
 ---
+import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<footer class="bg-slate-900 text-slate-400 mt-20">
-  <div class="max-w-6xl mx-auto px-6 py-12">
-    <div class="grid md:grid-cols-3 gap-8 mb-8">
-      <div>
-        <h3 class="text-white font-bold text-lg mb-4">AlexaVolt</h3>
-        <p class="text-sm leading-relaxed">Electrician autorizat ANRE Iași. Instalații electrice profesionale, tablouri Schneider și sisteme fotovoltaice.</p>
-        <p class="text-sm mt-3">📍 Iași, județul Iași</p>
-        <p class="text-sm">📞 <a href="tel:+40745539432" class="text-blue-400 hover:text-white transition-colors">0745 539 432</a></p>
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="footer-grid">
+      <div class="footer-intro">
+        <a class="footer-brand" href={`${base}/`}>Alexa<span>Volt</span></a>
+        <p>Instalații sigure. Energie pentru viitor.<br />Ingineri electricieni în Iași, alături de tine de la prima întrebare la ultima verificare.</p>
+        <a class="footer-contact" href="tel:+40745539432"><Icon name="phone" /> 0745 539 432</a>
       </div>
       <div>
-        <h3 class="text-white font-bold text-lg mb-4">Servicii</h3>
-        <ul class="space-y-2 text-sm">
-          <li><a href={`${base}/servicii/instalatii-electrice-complete/`} class="hover:text-white transition-colors">Instalații Electrice</a></li>
-          <li><a href={`${base}/servicii/tablouri-electrice-schneider/`} class="hover:text-white transition-colors">Tablouri Electrice</a></li>
-          <li><a href={`${base}/servicii/panouri-fotovoltaice/`} class="hover:text-white transition-colors">Panouri Fotovoltaice</a></li>
-          <li><a href={`${base}/servicii/verificare-pram/`} class="hover:text-white transition-colors">Verificare PRAM</a></li>
-          <li><a href={`${base}/preturi/`} class="hover:text-white transition-colors">Prețuri</a></li>
-          <li><a href={`${base}/despre-noi/`} class="hover:text-white transition-colors">Despre Noi</a></li>
-          <li><a href="https://coolpvt.alexavolt.ro/" class="hover:text-white transition-colors text-orange-400">⚡ CoolPVT Simulator</a></li>
+        <h2>Cu ce te ajutăm</h2>
+        <ul>
+          <li><a href={`${base}/servicii/instalatii-electrice-complete/`}>Instalații electrice</a></li>
+          <li><a href={`${base}/servicii/tablouri-electrice-schneider/`}>Tablouri electrice</a></li>
+          <li><a href={`${base}/servicii/panouri-fotovoltaice/`}>Sisteme fotovoltaice</a></li>
+          <li><a href={`${base}/servicii/verificare-pram/`}>Verificare PRAM</a></li>
         </ul>
       </div>
       <div>
-        <h3 class="text-white font-bold text-lg mb-4">Articole Populare</h3>
-        <ul class="space-y-2 text-sm">
-          <li><a href={`${base}/articole/de-ce-imi-sare-diferentialul/`} class="hover:text-white transition-colors">De ce sare diferențialul</a></li>
-          <li><a href={`${base}/articole/cum-sa-alegi-un-tablou-electric/`} class="hover:text-white transition-colors">Cum alegi tabloul electric</a></li>
-          <li><a href={`${base}/articole/ghid-prosumator/`} class="hover:text-white transition-colors">Ghid Prosumator 2026</a></li>
-          <li><a href={`${base}/articole/cat-costa-instalatie-electrica-casa/`} class="hover:text-white transition-colors">Cât costă instalația electrică</a></li>
-          <li><a href={`${base}/articole/schneider-vs-abb-vs-hager/`} class="hover:text-white transition-colors">Schneider vs ABB vs Hager</a></li>
+        <h2>Cunoaște AlexaVolt</h2>
+        <ul>
+          <li><a href={`${base}/portofoliu/`}>Lucrările noastre</a></li>
+          <li><a href={`${base}/despre-noi/`}>Despre echipă</a></li>
+          <li><a href={`${base}/preturi/`}>Prețuri și estimări</a></li>
+          <li><a href={`${base}/contact/`}>Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Resurse utile</h2>
+        <ul>
+          <li><a href={`${base}/articole/`}>Ghid practic</a></li>
+          <li><a href={`${base}/intrebari-frecvente/`}>Întrebări frecvente</a></li>
+          <li><a href={`${base}/articole/ghid-prosumator/`}>Ghidul prosumatorului</a></li>
+          <li><a href="https://coolpvt.alexavolt.ro/">Simulator CoolPVT</a></li>
+          <li><button type="button" id="cookie-settings">Preferințe cookies</button></li>
         </ul>
       </div>
     </div>
-    <div class="border-t border-slate-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-xs">© {new Date().getFullYear()} AlexaVolt — Electrician Autorizat ANRE Iași. Toate drepturile rezervate.</p>
-      <div class="flex items-center gap-4 text-xs">
-        <span>✓ Autorizare ANRE Tip B</span>
-        <span>✓ Normativ I7</span>
-        <span>✓ Schneider Electric</span>
-      </div>
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} AlexaVolt. Toate drepturile rezervate.</p>
+      <p>Iași și împrejurimi · L–V 08:00–18:00 · S 09:00–14:00</p>
     </div>
   </div>
 </footer>
