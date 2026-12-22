@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/depth.css';
 import logo from '../assets/logo-one.png';
+import heroImage from '../../../src/assets/images/Evaluator-Iasi-2048x1148.jpg';
 
 const services = [
   { number: '01', title: 'Bunuri imobile', text: 'Apartamente, terenuri, proprietăți comerciale și industriale, analizate în raport cu scopul evaluării.', detail: 'Analiza are în vedere proprietatea, drepturile evaluate și informațiile relevante pentru scopul lucrării.' },
@@ -40,6 +41,7 @@ const partners = [
     </header>
     <main id="continut">
       <section class="hero" id="acasa">
+        <img class="hero-background" src={heroImage.src} width={heroImage.width} height={heroImage.height} alt="" />
         <div class="hero-content">
           <p class="eyebrow"><span></span> EVALUARE & CONSULTANȚĂ</p>
           <h1>Valoarea începe cu <em>perspectiva potrivită.</em></h1>

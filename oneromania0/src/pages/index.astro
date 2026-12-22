@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import heroImage from '../../../src/assets/images/Evaluator-Iasi-2048x1148.jpg';
 
 const base = import.meta.env.BASE_URL;
 const services = [
@@ -21,15 +22,15 @@ const partners = [
 <Layout title="ONE România | Evaluare și consultanță" description="O variantă demonstrativă pentru servicii de evaluare și consultanță.">
   <section class="hero">
     <div class="container hero-grid">
+      <div class="hero-image">
+        <img src={heroImage.src} width={heroImage.width} height={heroImage.height} alt="Ilustrație arhitecturală cu clădiri moderne de birouri." />
+        <div class="image-label"><span>ONE</span><strong>Perspectivă clară.<br />Decizii informate.</strong></div>
+      </div>
       <div class="hero-copy">
         <p class="eyebrow"><span></span> EVALUARE ȘI CONSULTANȚĂ</p>
         <h1>Înțelege valoarea.<br /><em>Decide cu încredere.</em></h1>
         <p>O analiză atentă începe cu întrebările potrivite. Explorăm contextul fiecărui bun pentru a oferi o perspectivă clară asupra valorii sale.</p>
         <div class="actions"><a class="button" href="#contact">Solicită o ofertă <span aria-hidden="true">→</span></a><a class="secondary-link" href="#servicii">Vezi serviciile <span aria-hidden="true">↓</span></a></div>
-      </div>
-      <div class="hero-image">
-        <img src={`${base}placeholder-imagine.svg`} width="720" height="620" alt="" />
-        <div class="image-label"><span>ONE</span><strong>Perspectivă clară.<br />Decizii informate.</strong></div>
       </div>
     </div>
   </section>

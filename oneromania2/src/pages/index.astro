@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/depth.css';
 import logo from '../assets/logo-one.png';
+import heroImage from '../../../src/assets/images/Evaluator-Iasi-2048x1148.jpg';
 
 const services = [
   { number: '01', title: 'Proprietăți imobiliare', text: 'Evaluări pentru locuințe, terenuri și proprietăți comerciale sau industriale.', detail: 'Analiza ține cont de proprietate, drepturile evaluate și scopul lucrării.' },
@@ -39,6 +40,7 @@ const partners = [
     </header>
     <main id="continut">
       <section class="hero" id="acasa">
+        <img class="hero-background" src={heroImage.src} width={heroImage.width} height={heroImage.height} alt="" />
         <div class="hero-copy"><p class="overline"><span></span> ONE ROMÂNIA · EVALUARE ȘI CONSULTANȚĂ</p><h1>Înțelegem valoarea.<br /><em>Clarificăm decizia.</em></h1><p class="intro">Pentru proprietăți, active și afaceri, aducem informațiile relevante împreună într-o perspectivă adaptată scopului dumneavoastră.</p><div class="hero-actions"><a class="button" href="#contact">Solicită o ofertă <span aria-hidden="true">↗</span></a><a class="underline" href="#servicii">Explorează serviciile <span aria-hidden="true">↓</span></a></div></div>
       </section>
       <section class="services section" id="servicii"><div class="section-top"><div><p class="overline"><span></span> DOMENII DE EXPERTIZĂ</p><h2>Servicii construite<br />în jurul <em>deciziei.</em></h2></div><p>Fiecare solicitare este diferită. Începem prin a identifica serviciul și competențele potrivite pentru situația dumneavoastră.</p></div><div class="service-list">{services.map((service) => <article><span class="service-number">{service.number}</span><div><h3>{service.title}</h3><p>{service.text}</p></div><details class="service-details"><summary aria-label={`Detalii despre ${service.title.toLowerCase()}`}>+</summary><p>{service.detail}</p><a href="#contact">Contact ↗</a></details></article>)}</div><div class="service-note"><span>NU ȘTIȚI DE UNDE SĂ ÎNCEPEȚI?</span><a href="#contact">Vă ajutăm să identificați serviciul potrivit ↗</a></div></section>

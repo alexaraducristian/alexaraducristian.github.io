@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import heroImage from '../../../src/assets/images/Evaluator-Iasi-2048x1148.jpg';
 
 const base = import.meta.env.BASE_URL;
 const services = [
@@ -25,7 +26,7 @@ const indicators = [
 
 <Layout title="ONE România | Evaluare și consultanță" description="O variantă demonstrativă pentru servicii de evaluare și consultanță.">
   <section class="hero">
-    <img class="hero-background" src={`${base}placeholder-imagine.svg`} width="720" height="620" alt="" />
+    <img class="hero-background" src={heroImage.src} width={heroImage.width} height={heroImage.height} alt="" />
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> EVALUARE ȘI CONSULTANȚĂ</p>
@@ -34,7 +35,6 @@ const indicators = [
         <div class="actions"><a class="button" href="#contact">Solicită o ofertă <span aria-hidden="true">→</span></a><a class="secondary-link" href="#servicii">Vezi serviciile <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
-    <span class="hero-placeholder">Imagine demonstrativă</span>
   </section>
 
   <section class="intro-strip">
@@ -74,18 +74,13 @@ const indicators = [
   <section class="section presence" aria-labelledby="prezenta-titlu">
     <div class="container presence-grid">
       <div class="presence-copy">
-        <p class="eyebrow">PERSPECTIVĂ REGIONALĂ</p>
-        <h2 id="prezenta-titlu">Moldova, în <em>prim-plan.</em></h2>
-        <p>O hartă stilizată a României evidențiază județele din regiunea Moldovei.</p>
-        <p class="demo-note">Marcajele sunt ilustrative și nu confirmă aria de activitate a ONE România.</p>
-        <p class="presence-label"><span aria-hidden="true"></span> Județe evidențiate</p>
+        <h2 id="prezenta-titlu">ONE Romania - <em>prezenta strategica</em></h2>
         <ul class="county-list">
-          <li>Suceava</li><li>Botoșani</li><li>Iași</li><li>Neamț</li><li>Vaslui</li><li>Bacău</li><li>Vrancea</li><li>Galați</li>
+          <li>Suceava</li><li>Botoșani</li><li>Iași</li><li>Neamț</li><li>Vaslui</li>
         </ul>
       </div>
       <figure class="map-panel">
-        <img src={`${base}harta-romania.svg`} width="800" height="560" alt="Hartă stilizată a României, cu județele Suceava, Botoșani, Iași, Neamț, Vaslui, Bacău, Vrancea și Galați evidențiate." />
-        <figcaption>Hartă ilustrativă, realizată cu date Natural Earth.</figcaption>
+        <img src={`${base}harta-romania.svg`} width="800" height="560" alt="Hartă stilizată a României, cu județele Suceava, Botoșani, Iași, Neamț și Vaslui evidențiate." />
       </figure>
     </div>
   </section>
