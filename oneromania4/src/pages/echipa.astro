@@ -1,12 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TeamMembers from '../../../src/components/OneRomaniaTeamMembers.astro';
 
 const base = import.meta.env.BASE_URL;
-const members = [
-  { name: 'Membru al echipei 1', image: 'placeholder-portret.svg', alt: '', description: 'Fotografie și prezentare în curs de adăugare' },
-  { name: 'Membru al echipei 2', image: 'placeholder-portret.svg', alt: '', description: 'Fotografie și prezentare în curs de adăugare' },
-  { name: 'Membru al echipei 3', image: 'placeholder-portret.svg', alt: '', description: 'Fotografie și prezentare în curs de adăugare' },
-];
 ---
 
 <Layout title="Echipa | ONE România" description="Pagina demonstrativă dedicată echipei ONE România.">
@@ -15,8 +11,8 @@ const members = [
       <p class="eyebrow"><span></span> ECHIPA</p>
       <h1>Oamenii din spatele <em>analizei.</em></h1>
       <p class="team-lead">Perspective diferite, unite de atenția acordată fiecărei lucrări.</p>
-      <p class="muted">Fotografiile și informațiile despre membrii echipei vor fi adăugate ulterior.</p>
-      <div class="people-grid">{members.map((member) => <article class="person-card"><img src={`${base}${member.image}`} alt={member.alt} width="480" height="420" /><div><h2>{member.name}</h2><p>{member.description}</p></div></article>)}</div>
+      <p class="muted">Numele și prezentările membrilor echipei vor fi adăugate ulterior.</p>
+      <TeamMembers />
       <a class="secondary-link" href={base}><span aria-hidden="true">←</span> Înapoi la pagina principală</a>
     </div>
   </section>
