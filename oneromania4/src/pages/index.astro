@@ -35,6 +35,7 @@ const indicators = [
         <div class="actions"><a class="button" href="#contact">Solicită o ofertă <span aria-hidden="true">→</span></a><a class="secondary-link" href="#servicii">Vezi serviciile <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
+    <button class="animation-toggle" type="button" hidden>Pauză animație</button>
   </section>
 
   <section class="intro-strip">
@@ -95,6 +96,51 @@ const indicators = [
 <script>
   const counters = document.querySelectorAll<HTMLElement>('[data-counter]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const heroBackground = document.querySelector<HTMLElement>('.hero-background');
+  const animationToggle = document.querySelector<HTMLButtonElement>('.animation-toggle');
+
+  if (heroBackground && animationToggle && typeof heroBackground.animate === 'function') {
+    const directions = [[3, 0], [-3, 0], [0, 3], [0, -3]];
+    let heroAnimation: Animation | undefined;
+    let pausedByUser = false;
+
+    const animateHero = () => {
+      if (reducedMotion.matches || pausedByUser) return;
+      const [x, y] = directions[Math.floor(Math.random() * directions.length)];
+      const animation = heroBackground.animate(
+        [
+          { transform: 'translate(0%, 0%) scale(1.12)' },
+          { transform: `translate(${x}%, ${y}%) scale(1.24)` },
+        ],
+        { duration: 10000, easing: 'ease-in-out', iterations: 2, direction: 'alternate' },
+      );
+      heroAnimation = animation;
+      animation.onfinish = () => {
+        animation.cancel();
+        heroAnimation = undefined;
+        animateHero();
+      };
+    };
+
+    animationToggle.hidden = reducedMotion.matches;
+    animationToggle.addEventListener('click', () => {
+      pausedByUser = !pausedByUser;
+      animationToggle.textContent = pausedByUser ? 'Reia animația' : 'Pauză animație';
+      if (pausedByUser) heroAnimation?.pause();
+      else if (heroAnimation) heroAnimation.play();
+      else animateHero();
+    });
+    reducedMotion.addEventListener('change', () => {
+      animationToggle.hidden = reducedMotion.matches;
+      if (reducedMotion.matches) {
+        heroAnimation?.cancel();
+        heroAnimation = undefined;
+      } else {
+        animateHero();
+      }
+    });
+    animateHero();
+  }
 
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const observer = new IntersectionObserver((entries) => {
