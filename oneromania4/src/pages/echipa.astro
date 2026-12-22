@@ -5,13 +5,12 @@ import TeamMembers from '../../../src/components/OneRomaniaTeamMembers.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
-<Layout title="Echipa | ONE România" description="Pagina demonstrativă dedicată echipei ONE România.">
+<Layout title="Echipa | ONE România" description="Descoperă echipa ONE România.">
   <section class="section team-page">
     <div class="container">
       <p class="eyebrow"><span></span> ECHIPA</p>
       <h1>Oamenii din spatele <em>analizei.</em></h1>
       <p class="team-lead">Perspective diferite, unite de atenția acordată fiecărei lucrări.</p>
-      <p class="muted">Numele și prezentările membrilor echipei vor fi adăugate ulterior.</p>
       <TeamMembers />
       <a class="secondary-link" href={base}><span aria-hidden="true">←</span> Înapoi la pagina principală</a>
     </div>

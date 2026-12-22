@@ -20,7 +20,7 @@ const indicators = [
 ];
 ---
 
-<Layout title="ONE România | Evaluare și consultanță" description="O variantă demonstrativă pentru servicii de evaluare și consultanță.">
+<Layout title="ONE România | Evaluare și consultanță" description="Servicii de evaluare și consultanță ONE România.">
   <section class="hero">
     <img class="hero-background" src={heroImage.src} width={heroImage.width} height={heroImage.height} alt="" />
     <div class="container hero-grid">
@@ -28,7 +28,7 @@ const indicators = [
         <p class="eyebrow"><span></span> EVALUARE ȘI CONSULTANȚĂ</p>
         <h1>Înțelege valoarea.<br /><em>Decide cu încredere.</em></h1>
         <p>O analiză atentă începe cu întrebările potrivite. Explorăm contextul fiecărui bun pentru a oferi o perspectivă clară asupra valorii sale.</p>
-        <div class="actions"><a class="button" href="#contact">Solicită o ofertă <span aria-hidden="true">→</span></a><a class="secondary-link" href="#servicii">Vezi serviciile <span aria-hidden="true">↓</span></a></div>
+        <div class="actions"><a class="button" href={`${base}solicita-oferta/`}>Solicită o ofertă <span aria-hidden="true">→</span></a><a class="secondary-link" href="#servicii">Vezi serviciile <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
     <HeroAnimation />
@@ -57,13 +57,13 @@ const indicators = [
   <section class="section" id="servicii">
     <div class="container">
       <div class="section-heading"><div><p class="eyebrow"><span></span> ARII DE EXPERTIZĂ</p><h2>Servicii construite<br /><em>în jurul nevoilor tale.</em></h2></div><p>De la bunuri individuale la afaceri, alegem cadrul de analiză potrivit fiecărei solicitări.</p></div>
-      <div class="service-grid">{services.map((service) => <article class="service-card"><span class="service-number">{service.number}</span><h3>{service.title}</h3><p>{service.text}</p><a href="#contact">Discută despre serviciu <span aria-hidden="true">↗</span></a></article>)}</div>
+      <div class="service-grid">{services.map((service) => <article class="service-card"><span class="service-number">{service.number}</span><h3>{service.title}</h3><p>{service.text}</p><a href={`${base}solicita-oferta/`}>Discută despre serviciu <span aria-hidden="true">↗</span></a></article>)}</div>
     </div>
   </section>
 
   <section class="approach section" id="abordare">
     <div class="container approach-grid">
-      <div><p class="eyebrow light-eyebrow"><span></span> MODUL NOSTRU DE LUCRU</p><h2>Claritate în fiecare <em>etapă.</em></h2><p>O lucrare utilă presupune mai mult decât un rezultat: presupune înțelegerea scopului și a informațiilor care îl susțin.</p><a class="button" href="#contact">Începe o conversație <span aria-hidden="true">→</span></a></div>
+      <div><p class="eyebrow light-eyebrow"><span></span> MODUL NOSTRU DE LUCRU</p><h2>Claritate în fiecare <em>etapă.</em></h2><p>O lucrare utilă presupune mai mult decât un rezultat: presupune înțelegerea scopului și a informațiilor care îl susțin.</p><a class="button" href={`${base}solicita-oferta/`}>Începe o conversație <span aria-hidden="true">→</span></a></div>
       <div class="approach-steps"><article><span>01</span><div><h3>Înțelegem solicitarea</h3><p>Discutăm despre bun, scopul evaluării și informațiile disponibile.</p></div></article><article><span>02</span><div><h3>Stabilim detaliile</h3><p>Clarificăm cadrul lucrării, documentele necesare și oferta.</p></div></article><article><span>03</span><div><h3>Analizăm și explicăm</h3><p>Realizăm lucrarea convenită și prezentăm concluziile în context.</p></div></article></div>
     </div>
   </section>
@@ -84,9 +84,9 @@ const indicators = [
 
   <section class="section team-section"><div class="container team-panel"><div><p class="eyebrow"><span></span> OAMENII DIN SPATELE ANALIZEI</p><h2>O echipă, mai multe <em>perspective.</em></h2><p>Descoperă pagina dedicată oamenilor care contribuie la fiecare lucrare.</p></div><a class="button" href={`${base}echipa/`}>Cunoaște echipa <span aria-hidden="true">→</span></a></div></section>
 
-  <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="muted">Sigle afișate demonstrativ; colaborările trebuie confirmate.</p><InstitutionLogos /></div></section>
+  <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><InstitutionLogos /></div></section>
 
-  <section class="contact" id="contact"><div class="container contact-inner"><div><p class="eyebrow light-eyebrow"><span></span> CONTACT</p><h2>Ai o întrebare despre <em>valoare?</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="outline-link" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div></div></section>
+  <section class="contact" id="contact"><div class="container contact-inner"><div><p class="eyebrow light-eyebrow"><span></span> CONTACT</p><h2>Ai o întrebare despre <em>valoare?</em></h2></div><div><p>Descoperă pagina dedicată solicitărilor de ofertă.</p><a class="outline-link" href={`${base}solicita-oferta/`}>Solicită o ofertă <span aria-hidden="true">→</span></a></div></div></section>
 </Layout>
 
 <script>

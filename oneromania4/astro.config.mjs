@@ -16,6 +16,7 @@ export default defineConfig({
           fileURLToPath(new URL('../src/components/OneRomaniaHeroAnimation.astro', import.meta.url)),
           fileURLToPath(new URL('../src/components/OneRomaniaInstitutionLogos.astro', import.meta.url)),
           fileURLToPath(new URL('../src/components/OneRomaniaTeamMembers.astro', import.meta.url)),
+          fileURLToPath(new URL('../src/components/OneRomaniaQuote.astro', import.meta.url)),
           fileURLToPath(new URL('../src/scripts/one-romania-counters.ts', import.meta.url)),
         ],
       },

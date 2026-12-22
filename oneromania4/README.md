@@ -9,9 +9,9 @@ npm run dev
 
 Primele două portrete sunt importate din `../src/assets/images/brands/`, iar al treilea este un substituent. Membrii și descrierile alternative se actualizează în `../src/components/OneRomaniaTeamMembers.astro`. Siglele demonstrative sunt în `public/brands/`, iar lista și descrierile alternative sunt în `../src/components/OneRomaniaInstitutionLogos.astro`; colaborările trebuie confirmate. Imaginea principală este importată din `../src/assets/images/Evaluator-Iasi-2048x1148.jpg`.
 
-Imaginea principală se deplasează și se mărește alternativ; animația poate fi pusă pe pauză și este dezactivată când este preferată mișcarea redusă.
+Imaginea principală se deplasează și se mărește alternativ; animația este dezactivată când este preferată mișcarea redusă.
 
-Contactul este demonstrativ și nu transmite solicitări. Datele de contact și mecanismul de trimitere trebuie configurate înainte de utilizare.
+Pagina `solicita-oferta/` folosește componenta comună `../src/components/OneRomaniaQuote.astro`; câmpurile sunt demonstrative și nu transmit solicitări. Datele de contact și mecanismul de trimitere trebuie configurate înainte de utilizare.
 
 Indicatorii din `src/pages/index.astro` sunt exemple și trebuie înlocuiți numai cu date verificate. Animația păstrează valorile finale dacă JavaScript este indisponibil sau dacă utilizatorul preferă mișcare redusă.
 

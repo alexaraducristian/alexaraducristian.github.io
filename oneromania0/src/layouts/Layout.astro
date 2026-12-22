@@ -35,7 +35,7 @@ const base = import.meta.env.BASE_URL;
           <a href={`${base}#abordare`}>Abordare</a>
           <a href={`${base}echipa/`}>Echipa</a>
         </nav>
-        <a class="button button-small" href={`${base}#contact`}>Solicită o ofertă <span aria-hidden="true">→</span></a>
+        <a class="button button-small" href={`${base}solicita-oferta/`}>Solicită o ofertă <span aria-hidden="true">→</span></a>
       </div>
     </header>
     <main id="continut"><slot /></main>
@@ -43,9 +43,9 @@ const base = import.meta.env.BASE_URL;
       <div class="container footer-inner">
         <div><strong>ONE România</strong><p>Evaluare și consultanță pentru decizii informate.</p></div>
         <nav aria-label="Navigare subsol">
-          <a href={`${base}#servicii`}>Servicii</a><a href={`${base}echipa/`}>Echipa</a><a href={`${base}#contact`}>Contact</a>
+          <a href={`${base}#servicii`}>Servicii</a><a href={`${base}echipa/`}>Echipa</a><a href={`${base}solicita-oferta/`}>Contact</a>
         </nav>
-        <small>© {new Date().getFullYear()} ONE România · Variantă demonstrativă</small>
+        <small>© {new Date().getFullYear()} ONE România</small>
       </div>
     </footer>
   </body>

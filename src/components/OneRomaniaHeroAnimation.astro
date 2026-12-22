@@ -1,48 +1,13 @@
----
-interface Props {
-  background?: string;
-}
-
-const { background = '#261660e8' } = Astro.props;
----
-
-<button class="animation-toggle" type="button" style={`--animation-toggle-background: ${background}`} hidden>Pauză animație</button>
-
-<style>
-  .animation-toggle {
-    position: absolute;
-    right: 20px;
-    bottom: 20px;
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid #ffffff99;
-    border-radius: 10px;
-    background: var(--animation-toggle-background);
-    color: #fff;
-    cursor: pointer;
-    font: inherit;
-    font-size: .8rem;
-    font-weight: 700;
-  }
-
-  .animation-toggle:focus-visible {
-    outline: 3px solid #efb83c;
-    outline-offset: 4px;
-  }
-</style>
-
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const heroBackground = document.querySelector<HTMLElement>('.hero-background');
-  const animationToggle = document.querySelector<HTMLButtonElement>('.animation-toggle');
 
-  if (heroBackground && animationToggle && typeof heroBackground.animate === 'function') {
+  if (heroBackground && typeof heroBackground.animate === 'function') {
     const directions = [[3, 0], [-3, 0], [0, 3], [0, -3]];
     let heroAnimation: Animation | undefined;
-    let pausedByUser = false;
 
     const animateHero = () => {
-      if (reducedMotion.matches || pausedByUser) return;
+      if (reducedMotion.matches) return;
       const [x, y] = directions[Math.floor(Math.random() * directions.length)];
       const animation = heroBackground.animate(
         [
@@ -59,16 +24,7 @@ const { background = '#261660e8' } = Astro.props;
       };
     };
 
-    animationToggle.hidden = reducedMotion.matches;
-    animationToggle.addEventListener('click', () => {
-      pausedByUser = !pausedByUser;
-      animationToggle.textContent = pausedByUser ? 'Reia animația' : 'Pauză animație';
-      if (pausedByUser) heroAnimation?.pause();
-      else if (heroAnimation) heroAnimation.play();
-      else animateHero();
-    });
     reducedMotion.addEventListener('change', () => {
-      animationToggle.hidden = reducedMotion.matches;
       if (reducedMotion.matches) {
         heroAnimation?.cancel();
         heroAnimation = undefined;

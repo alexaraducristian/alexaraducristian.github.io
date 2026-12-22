@@ -3,16 +3,16 @@ import firstPortrait from '../assets/images/brands/Evaluator-Iasi-1.jpg';
 import secondPortrait from '../assets/images/brands/Evaluator-Iasi-2.jpg';
 
 const members = [
-  { name: 'Membru al echipei 1', image: firstPortrait.src, alt: 'Portret pentru membrul echipei 1', description: 'Numele și prezentarea vor fi adăugate ulterior.' },
-  { name: 'Membru al echipei 2', image: secondPortrait.src, alt: 'Portret pentru membrul echipei 2', description: 'Numele și prezentarea vor fi adăugate ulterior.' },
-  { name: 'Membru al echipei 3', image: `${import.meta.env.BASE_URL}placeholder-portret.svg`, alt: '', description: 'Fotografie și prezentare în curs de adăugare' },
+  { name: 'Membru al echipei 1', image: firstPortrait.src, alt: 'Portret pentru membrul echipei 1' },
+  { name: 'Membru al echipei 2', image: secondPortrait.src, alt: 'Portret pentru membrul echipei 2' },
+  { name: 'Membru al echipei 3', image: `${import.meta.env.BASE_URL}placeholder-portret.svg`, alt: '' },
 ];
 ---
 
 <div class="people-grid">
   {members.map((member) => <article class="person-card">
     <img src={member.image} alt={member.alt} width="480" height="420" />
-    <div><h2>{member.name}</h2><p>{member.description}</p></div>
+    <div><h2>{member.name}</h2></div>
   </article>)}
 </div>
 

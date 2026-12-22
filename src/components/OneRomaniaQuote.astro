@@ -1,0 +1,99 @@
+---
+interface Props {
+  accent: string;
+  soft: string;
+}
+
+const { accent, soft } = Astro.props;
+---
+
+<section class="quote-page" style={`--quote-accent: ${accent}; --quote-soft: ${soft}`}>
+  <div class="quote-grid">
+    <div class="quote-copy">
+      <p class="quote-eyebrow">CONTACT · ONE ROMÂNIA</p>
+      <h1>O decizie bună începe cu <em>o conversație.</em></h1>
+      <p>Spuneți-ne ce doriți să evaluați și în ce scop aveți nevoie de analiză.</p>
+      <div class="contact-details">
+        <h2>Preferați să discutăm direct?</h2>
+        <p>Datele de contact vor fi adăugate ulterior.</p>
+        <dl>
+          <div><dt>Telefon</dt><dd>În curs de configurare</dd></div>
+          <div><dt>Email</dt><dd>În curs de configurare</dd></div>
+          <div><dt>Adresă</dt><dd>În curs de configurare</dd></div>
+        </dl>
+      </div>
+    </div>
+    <section class="quote-card" aria-labelledby="quote-title">
+      <p class="quote-eyebrow">SOLICITĂ O OFERTĂ</p>
+      <h2 id="quote-title">Cum vă putem ajuta?</h2>
+      <p>Detalii despre solicitarea dumneavoastră.</p>
+      <p class="quote-notice" id="quote-notice">Trimiterea nu este disponibilă momentan. Nu introduceți date personale.</p>
+      <div class="quote-fields" role="group" aria-labelledby="quote-title" aria-describedby="quote-notice">
+        <div class="quote-field">
+          <label for="quote-name">Nume și prenume</label>
+          <input id="quote-name" name="name" autocomplete="name" placeholder="Nume și prenume" />
+        </div>
+        <div class="quote-row">
+          <div class="quote-field">
+            <label for="quote-phone">Telefon</label>
+            <input id="quote-phone" type="tel" name="phone" autocomplete="tel" placeholder="07xx xxx xxx" />
+          </div>
+          <div class="quote-field">
+            <label for="quote-email">Email</label>
+            <input id="quote-email" type="email" name="email" autocomplete="email" placeholder="email@exemplu.ro" />
+          </div>
+        </div>
+        <div class="quote-field">
+          <label for="quote-service">Serviciul dorit</label>
+          <select id="quote-service" name="service">
+            <option value="">Alegeți un serviciu</option>
+            <option>Evaluarea bunurilor imobile</option>
+            <option>Evaluarea bunurilor mobile</option>
+            <option>Evaluarea întreprinderilor</option>
+            <option>Expertize tehnice</option>
+            <option>Consultanță juridică</option>
+            <option>Insolvență și restructurare</option>
+            <option>Alt serviciu</option>
+          </select>
+        </div>
+        <div class="quote-field">
+          <label for="quote-message">Detalii despre solicitare</label>
+          <textarea id="quote-message" name="message" rows="5" placeholder="Descrieți pe scurt solicitarea și localitatea."></textarea>
+        </div>
+        <button type="button" disabled>Trimitere indisponibilă <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </div>
+</section>
+
+<style>
+  .quote-page { padding: clamp(4rem, 8vw, 7rem) 8%; }
+  .quote-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .quote-eyebrow { color: var(--quote-accent); font-size: .7rem; font-weight: 700; letter-spacing: .16em; margin: 0 0 1.25rem; }
+  .quote-copy h1 { font-size: clamp(2.5rem, 4.5vw, 4.5rem); letter-spacing: -.045em; line-height: 1.1; margin: 0 0 1.5rem; }
+  .quote-copy h1 em { color: var(--quote-accent); }
+  .quote-copy > p:not(.quote-eyebrow), .quote-card > p:not(.quote-eyebrow) { line-height: 1.7; }
+  .contact-details { background: var(--quote-soft); padding: 1.5rem; margin-top: 2.5rem; }
+  .contact-details h2, .quote-card h2 { font-size: 1.4rem; margin: 0 0 .75rem; }
+  .contact-details p { line-height: 1.6; }
+  .contact-details dl { margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+  .contact-details dt { font-weight: 700; font-size: .8rem; }
+  .contact-details dd { margin: .25rem 0 0; font-size: .9rem; }
+  .quote-card { background: #fff; padding: clamp(1.4rem, 3vw, 2.5rem); border: 1px solid #d5dcd9; box-shadow: 0 18px 50px #192c2810; }
+  .quote-card > p:not(.quote-eyebrow) { font-size: .9rem; }
+  .quote-card .quote-notice { background: var(--quote-soft); padding: .8rem; font-weight: 600; }
+  .quote-fields { display: grid; gap: 1.15rem; margin-top: 1.5rem; }
+  .quote-field { display: grid; gap: .45rem; min-width: 0; }
+  .quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { font-size: .8rem; font-weight: 700; }
+  input, select, textarea { box-sizing: border-box; width: 100%; padding: .8rem; border: 1px solid #b9c9c4; border-radius: .3rem; background: #fafbf9; color: #23332f; font: inherit; font-size: .9rem; }
+  input, select { min-height: 2.9rem; }
+  textarea { resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--quote-accent); outline-offset: 2px; }
+  button { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border: 0; background: var(--quote-accent); color: #fff; font: inherit; font-weight: 700; }
+  button:disabled { opacity: .7; cursor: not-allowed; }
+  @media (max-width: 760px) {
+    .quote-grid, .quote-row { grid-template-columns: 1fr; }
+    input, select, textarea { font-size: 1rem; }
+  }
+</style>
