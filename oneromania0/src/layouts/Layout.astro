@@ -1,0 +1,52 @@
+---
+import '../styles/site.css';
+import logo from '../assets/logo-one.png';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#19344d" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#continut">Mergi la conținut</a>
+    <div class="topline"><div class="container">EVALUARE ȘI CONSULTANȚĂ <span>O perspectivă pentru fiecare decizie</span></div></div>
+    <header class="header">
+      <div class="container header-inner">
+        <a class="brand" href={base} aria-label="ONE România — acasă">
+          <img src={logo.src} width={logo.width} height={logo.height} alt="Evaluatori One Romania — evaluare și consultanță" />
+        </a>
+        <nav aria-label="Navigare principală">
+          <a href={base}>Acasă</a>
+          <a href={`${base}#servicii`}>Servicii</a>
+          <a href={`${base}#abordare`}>Abordare</a>
+          <a href={`${base}echipa/`}>Echipa</a>
+        </nav>
+        <a class="button button-small" href={`${base}#contact`}>Solicită o ofertă <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+    <main id="continut"><slot /></main>
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div><strong>ONE România</strong><p>Evaluare și consultanță pentru decizii informate.</p></div>
+        <nav aria-label="Navigare subsol">
+          <a href={`${base}#servicii`}>Servicii</a><a href={`${base}echipa/`}>Echipa</a><a href={`${base}#contact`}>Contact</a>
+        </nav>
+        <small>© {new Date().getFullYear()} ONE România · Variantă demonstrativă</small>
+      </div>
+    </footer>
+  </body>
+</html>

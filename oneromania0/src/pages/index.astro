@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL;
+const services = [
+  { number: '01', title: 'Proprietăți imobiliare', text: 'Evaluarea locuințelor, terenurilor și proprietăților comerciale, în funcție de scopul lucrării.' },
+  { number: '02', title: 'Bunuri mobile', text: 'Analiza echipamentelor, utilajelor și mijloacelor de transport în contextul utilizării lor.' },
+  { number: '03', title: 'Întreprinderi', text: 'O perspectivă asupra valorii unei afaceri, a participațiilor sau a activelor necorporale.' },
+  { number: '04', title: 'Expertize tehnice', text: 'Analiza aspectelor tehnice relevante, adaptată naturii bunului și scopului solicitat.' },
+  { number: '05', title: 'Consultanță juridică', text: 'Sprijin pentru aspecte juridice, prin profesioniști autorizați și în baza unui mandat distinct.' },
+  { number: '06', title: 'Insolvență și restructurare', text: 'Orientare în situații complexe, cu implicarea practicienilor autorizați, potrivit mandatului.' },
+];
+const partners = [
+  { name: 'Loc pentru siglă 1', image: 'placeholder-logo.svg', alt: '' },
+  { name: 'Loc pentru siglă 2', image: 'placeholder-logo.svg', alt: '' },
+  { name: 'Loc pentru siglă 3', image: 'placeholder-logo.svg', alt: '' },
+  { name: 'Loc pentru siglă 4', image: 'placeholder-logo.svg', alt: '' },
+];
+---
+
+<Layout title="ONE România | Evaluare și consultanță" description="O variantă demonstrativă pentru servicii de evaluare și consultanță.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> EVALUARE ȘI CONSULTANȚĂ</p>
+        <h1>Înțelege valoarea.<br /><em>Decide cu încredere.</em></h1>
+        <p>O analiză atentă începe cu întrebările potrivite. Explorăm contextul fiecărui bun pentru a oferi o perspectivă clară asupra valorii sale.</p>
+        <div class="actions"><a class="button" href="#contact">Solicită o ofertă <span aria-hidden="true">→</span></a><a class="secondary-link" href="#servicii">Vezi serviciile <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="hero-image">
+        <img src={`${base}placeholder-imagine.svg`} width="720" height="620" alt="" />
+        <div class="image-label"><span>ONE</span><strong>Perspectivă clară.<br />Decizii informate.</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-strip">
+    <div class="container strip-grid"><p>O ABORDARE PERSONALIZATĂ</p><h2>Fiecare evaluare pornește de la <em>contextul potrivit.</em></h2><a href="#abordare">Cum lucrăm <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="section" id="servicii">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow"><span></span> ARII DE EXPERTIZĂ</p><h2>Servicii construite<br /><em>în jurul nevoilor tale.</em></h2></div><p>De la bunuri individuale la afaceri, alegem cadrul de analiză potrivit fiecărei solicitări.</p></div>
+      <div class="service-grid">{services.map((service) => <article class="service-card"><span class="service-number">{service.number}</span><h3>{service.title}</h3><p>{service.text}</p><a href="#contact">Discută despre serviciu <span aria-hidden="true">↗</span></a></article>)}</div>
+    </div>
+  </section>
+
+  <section class="approach section" id="abordare">
+    <div class="container approach-grid">
+      <div><p class="eyebrow light-eyebrow"><span></span> MODUL NOSTRU DE LUCRU</p><h2>Claritate în fiecare <em>etapă.</em></h2><p>O lucrare utilă presupune mai mult decât un rezultat: presupune înțelegerea scopului și a informațiilor care îl susțin.</p><a class="button" href="#contact">Începe o conversație <span aria-hidden="true">→</span></a></div>
+      <div class="approach-steps"><article><span>01</span><div><h3>Înțelegem solicitarea</h3><p>Discutăm despre bun, scopul evaluării și informațiile disponibile.</p></div></article><article><span>02</span><div><h3>Stabilim detaliile</h3><p>Clarificăm cadrul lucrării, documentele necesare și oferta.</p></div></article><article><span>03</span><div><h3>Analizăm și explicăm</h3><p>Realizăm lucrarea convenită și prezentăm concluziile în context.</p></div></article></div>
+    </div>
+  </section>
+
+  <section class="section team-section"><div class="container team-panel"><div><p class="eyebrow"><span></span> OAMENII DIN SPATELE ANALIZEI</p><h2>O echipă, mai multe <em>perspective.</em></h2><p>Descoperă pagina dedicată oamenilor care contribuie la fiecare lucrare.</p></div><a class="button" href={`${base}echipa/`}>Cunoaște echipa <span aria-hidden="true">→</span></a></div></section>
+
+  <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="muted">Spațiu demonstrativ pentru siglele instituțiilor.</p><div class="partner-grid">{partners.map((partner) => <div class="partner-slot"><img src={`${base}${partner.image}`} alt={partner.alt} width="160" height="80" /><span>{partner.name}</span></div>)}</div></div></section>
+
+  <section class="contact" id="contact"><div class="container contact-inner"><div><p class="eyebrow light-eyebrow"><span></span> CONTACT</p><h2>Ai o întrebare despre <em>valoare?</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="outline-link" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div></div></section>
+</Layout>

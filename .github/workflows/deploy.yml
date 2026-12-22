@@ -30,6 +30,7 @@ jobs:
 
       - name: Install mock-up dependencies
         run: |
+          npm ci --prefix oneromania0
           npm ci --prefix oneromania1
           npm ci --prefix oneromania2
 
