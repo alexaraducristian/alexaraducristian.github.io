@@ -62,6 +62,13 @@ h1 em, h2 em { color: #b66531; font-weight: inherit; }
 .service-card h3 { margin: 26px 0 12px; font-family: Georgia, serif; font-size: 1.35rem; }
 .service-card p { color: #586e79; font-size: .92rem; line-height: 1.7; }
 .service-card a { align-self: start; margin-top: auto; color: #87502c; font-size: .83rem; font-weight: 700; text-underline-offset: 4px; }
+.service-details { margin-top: auto; color: #87502c; font-size: .83rem; font-weight: 700; }
+.service-details summary { width: fit-content; cursor: pointer; list-style: none; }
+.service-details summary::-webkit-details-marker { display: none; }
+.service-details summary:focus-visible { outline: 3px solid #e89a45; outline-offset: 4px; }
+.service-details summary span { display: inline-block; margin-left: 6px; }
+.service-details[open] summary span { transform: rotate(180deg); }
+.service-details p { margin: 15px 0; font-weight: 400; }
 .approach { color: #fff; background: #19344d; }
 .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
 .light-eyebrow { color: #f0c39a; }

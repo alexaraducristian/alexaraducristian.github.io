@@ -6,12 +6,12 @@ import InstitutionLogos from '../../../src/components/OneRomaniaInstitutionLogos
 
 const base = import.meta.env.BASE_URL;
 const services = [
-  { number: '01', title: 'Proprietăți imobiliare', text: 'Evaluarea locuințelor, terenurilor și proprietăților comerciale, în funcție de scopul lucrării.' },
-  { number: '02', title: 'Bunuri mobile', text: 'Analiza echipamentelor, utilajelor și mijloacelor de transport în contextul utilizării lor.' },
-  { number: '03', title: 'Întreprinderi', text: 'O perspectivă asupra valorii unei afaceri, a participațiilor sau a activelor necorporale.' },
-  { number: '04', title: 'Expertize tehnice', text: 'Analiza aspectelor tehnice relevante, adaptată naturii bunului și scopului solicitat.' },
-  { number: '05', title: 'Consultanță juridică', text: 'Sprijin pentru aspecte juridice, prin profesioniști autorizați și în baza unui mandat distinct.' },
-  { number: '06', title: 'Insolvență și restructurare', text: 'Orientare în situații complexe, cu implicarea practicienilor autorizați, potrivit mandatului.' },
+  { number: '01', title: 'Proprietăți imobiliare', text: 'Evaluarea locuințelor, terenurilor și proprietăților comerciale, în funcție de scopul lucrării.', detail: 'Analiza ține cont de proprietate, drepturile evaluate și scopul lucrării.' },
+  { number: '02', title: 'Bunuri mobile', text: 'Analiza echipamentelor, utilajelor și mijloacelor de transport în contextul utilizării lor.', detail: 'Caracteristicile, starea și utilizarea bunului sunt analizate în contextul solicitării.' },
+  { number: '03', title: 'Întreprinderi', text: 'O perspectivă asupra valorii unei afaceri, a participațiilor sau a activelor necorporale.', detail: 'Obiectul evaluării și ipotezele relevante sunt definite în funcție de scopul lucrării.' },
+  { number: '04', title: 'Expertize tehnice', text: 'Analiza aspectelor tehnice relevante, adaptată naturii bunului și scopului solicitat.', detail: 'Lucrarea este adaptată bunului și competențelor profesionale necesare.' },
+  { number: '05', title: 'Consultanță juridică', text: 'Sprijin pentru aspecte juridice, prin profesioniști autorizați și în baza unui mandat distinct.', detail: 'Serviciul este realizat în cadrul unui mandat distinct, de profesioniști abilitați.' },
+  { number: '06', title: 'Insolvență și restructurare', text: 'Orientare în situații complexe, cu implicarea practicienilor autorizați, potrivit mandatului.', detail: 'Etapele și responsabilitățile depind de situație și de procedura aplicabilă.' },
 ];
 const indicators = [
   { value: 30, suffix: '+', label: 'ani de experiență' },
@@ -57,7 +57,7 @@ const indicators = [
   <section class="section" id="servicii">
     <div class="container">
       <div class="section-heading"><div><p class="eyebrow"><span></span> ARII DE EXPERTIZĂ</p><h2>Servicii construite<br /><em>în jurul nevoilor tale.</em></h2></div><p>De la bunuri individuale la afaceri, alegem cadrul de analiză potrivit fiecărei solicitări.</p></div>
-      <div class="service-grid">{services.map((service) => <article class="service-card"><span class="service-number">{service.number}</span><h3>{service.title}</h3><p>{service.text}</p><a href={`${base}solicita-oferta/`}>Discută despre serviciu <span aria-hidden="true">↗</span></a></article>)}</div>
+      <div class="service-grid">{services.map((service) => <article class="service-card"><span class="service-number">{service.number}</span><h3>{service.title}</h3><p>{service.text}</p><details class="service-details"><summary aria-label={`Află mai multe despre ${service.title.toLowerCase()}`}>Află mai multe <span aria-hidden="true">↓</span></summary><p>{service.detail}</p><a href={`${base}solicita-oferta/`}>Contact <span aria-hidden="true">↗</span></a></details></article>)}</div>
     </div>
   </section>
 

@@ -52,7 +52,7 @@ const services = [
       <section class="section services" id="servicii">
         <div class="section-heading"><div><p class="eyebrow dark-eyebrow"><span></span> CE FACEM</p><h2>Expertiză pentru<br /><em>fiecare perspectivă.</em></h2></div><p>De la un bun individual la o afacere întreagă, alegem abordarea potrivită întrebării pe care o aveți.</p></div>
         <div class="service-grid">
-          {services.map((service) => <article class="service-card"><div class="card-top"><span>{service.number} / 06</span><span class="card-icon" aria-hidden="true">↗</span></div><h3>{service.title}</h3><p>{service.text}</p><details class="service-details"><summary aria-label={`Detalii despre ${service.title.toLowerCase()}`}>Află mai multe <span aria-hidden="true">↓</span></summary><p>{service.detail}</p><a href={`${import.meta.env.BASE_URL}solicita-oferta/`}>Contact <span aria-hidden="true">↗</span></a></details></article>)}
+          {services.map((service) => <article class="service-card"><div class="card-top"><span>{service.number} / 06</span><span class="card-icon" aria-hidden="true">↗</span></div><h3>{service.title}</h3><p>{service.text}</p><details class="service-details"><summary aria-label={`Află mai multe despre ${service.title.toLowerCase()}`}>Află mai multe <span aria-hidden="true">↓</span></summary><p>{service.detail}</p><a href={`${import.meta.env.BASE_URL}solicita-oferta/`}>Contact <span aria-hidden="true">↗</span></a></details></article>)}
         </div>
       </section>
       <section class="approach" id="abordare">
