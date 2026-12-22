@@ -16,6 +16,11 @@ const partners = [
   { name: 'Loc pentru siglă 3', image: 'placeholder-logo.svg', alt: '' },
   { name: 'Loc pentru siglă 4', image: 'placeholder-logo.svg', alt: '' },
 ];
+const indicators = [
+  { value: 30, suffix: '+', label: 'ani de experiență' },
+  { value: 170, suffix: '', label: 'proprietăți analizate' },
+  { value: 7, suffix: '', label: 'piețe acoperite' },
+];
 ---
 
 <Layout title="ONE România | Evaluare și consultanță" description="O variantă demonstrativă pentru servicii de evaluare și consultanță.">
@@ -36,6 +41,22 @@ const partners = [
     <div class="container strip-grid"><p>O ABORDARE PERSONALIZATĂ</p><h2>Fiecare evaluare pornește de la <em>contextul potrivit.</em></h2><a href="#abordare">Cum lucrăm <span aria-hidden="true">↗</span></a></div>
   </section>
 
+  <section class="section impact" aria-labelledby="indicatori-titlu">
+    <div class="container">
+      <div class="section-heading">
+        <div><p class="eyebrow">PERSPECTIVĂ ȘI EXPERTIZĂ</p><h2 id="indicatori-titlu">Experiență care susține <em>decizii informate.</em></h2></div>
+        <p>O privire de ansamblu asupra experienței și a domeniilor de activitate.</p>
+      </div>
+      <p class="demo-note">Valori demonstrative, care nu reprezintă indicatorii reali ai ONE România.</p>
+      <div class="indicator-grid">
+        {indicators.map((indicator) => <article class="indicator-card">
+          <p class="indicator-number"><span aria-hidden="true"><span data-counter={indicator.value}>{indicator.value}</span>{indicator.suffix}</span><span class="sr-only">{indicator.value}{indicator.suffix}</span></p>
+          <h3>{indicator.label}</h3>
+        </article>)}
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="servicii">
     <div class="container">
       <div class="section-heading"><div><p class="eyebrow"><span></span> ARII DE EXPERTIZĂ</p><h2>Servicii construite<br /><em>în jurul nevoilor tale.</em></h2></div><p>De la bunuri individuale la afaceri, alegem cadrul de analiză potrivit fiecărei solicitări.</p></div>
@@ -50,9 +71,57 @@ const partners = [
     </div>
   </section>
 
+  <section class="section presence" aria-labelledby="prezenta-titlu">
+    <div class="container presence-grid">
+      <div class="presence-copy">
+        <p class="eyebrow">PERSPECTIVĂ REGIONALĂ</p>
+        <h2 id="prezenta-titlu">Moldova, în <em>prim-plan.</em></h2>
+        <p>O hartă stilizată a României evidențiază județele din regiunea Moldovei.</p>
+        <p class="demo-note">Marcajele sunt ilustrative și nu confirmă aria de activitate a ONE România.</p>
+        <p class="presence-label"><span aria-hidden="true"></span> Județe evidențiate</p>
+        <ul class="county-list">
+          <li>Suceava</li><li>Botoșani</li><li>Iași</li><li>Neamț</li><li>Vaslui</li><li>Bacău</li><li>Vrancea</li><li>Galați</li>
+        </ul>
+      </div>
+      <figure class="map-panel">
+        <img src={`${base}harta-romania.svg`} width="800" height="560" alt="Hartă stilizată a României, cu județele Suceava, Botoșani, Iași, Neamț, Vaslui, Bacău, Vrancea și Galați evidențiate." />
+        <figcaption>Hartă ilustrativă, realizată cu date Natural Earth.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section team-section"><div class="container team-panel"><div><p class="eyebrow"><span></span> OAMENII DIN SPATELE ANALIZEI</p><h2>O echipă, mai multe <em>perspective.</em></h2><p>Descoperă pagina dedicată oamenilor care contribuie la fiecare lucrare.</p></div><a class="button" href={`${base}echipa/`}>Cunoaște echipa <span aria-hidden="true">→</span></a></div></section>
 
   <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="muted">Spațiu demonstrativ pentru siglele instituțiilor.</p><div class="partner-grid">{partners.map((partner) => <div class="partner-slot"><img src={`${base}${partner.image}`} alt={partner.alt} width="160" height="80" /><span>{partner.name}</span></div>)}</div></div></section>
 
   <section class="contact" id="contact"><div class="container contact-inner"><div><p class="eyebrow light-eyebrow"><span></span> CONTACT</p><h2>Ai o întrebare despre <em>valoare?</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="outline-link" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div></div></section>
 </Layout>
+
+<script>
+  const counters = document.querySelectorAll<HTMLElement>('[data-counter]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const counter = entry.target;
+        if (!(counter instanceof HTMLElement)) continue;
+        const target = Number(counter.dataset.counter);
+        if (!Number.isFinite(target) || target < 0) {
+          console.error('Indicator demonstrativ invalid:', counter.dataset.counter);
+          continue;
+        }
+        const startedAt = performance.now();
+        const update = (now: number) => {
+          const progress = reducedMotion.matches ? 1 : Math.min((now - startedAt) / 1400, 1);
+          counter.textContent = String(Math.round(target * (1 - (1 - progress) ** 3)));
+          if (progress < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+      }
+    }, { threshold: 0.3 });
+    counters.forEach((counter) => observer.observe(counter));
+  }
+</script>

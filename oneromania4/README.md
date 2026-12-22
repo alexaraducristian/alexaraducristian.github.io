@@ -10,3 +10,7 @@ npm run dev
 Fotografiile și siglele sunt substituenți. Pentru înlocuire, adăugați imaginile în `public/` și actualizați listele `members` și `partners` din `src/pages/echipa.astro` și `src/pages/index.astro`, inclusiv descrierile alternative. Imaginea principală poate fi înlocuită în `src/pages/index.astro`.
 
 Contactul este demonstrativ și nu transmite solicitări. Datele de contact și mecanismul de trimitere trebuie configurate înainte de utilizare.
+
+Indicatorii din `src/pages/index.astro` sunt exemple și trebuie înlocuiți numai cu date verificate. Animația păstrează valorile finale dacă JavaScript este indisponibil sau dacă utilizatorul preferă mișcare redusă.
+
+Harta este ilustrativă și nu confirmă aria de activitate. `public/harta-romania.svg` este o adaptare simplificată a limitelor administrative [Natural Earth 1:10m](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), date în domeniul public. Sunt evidențiate județele Suceava, Botoșani, Iași, Neamț, Vaslui, Bacău, Vrancea și Galați.
