@@ -33,6 +33,7 @@ jobs:
           npm ci --prefix oneromania0
           npm ci --prefix oneromania1
           npm ci --prefix oneromania2
+          npm ci --prefix oneromania4
 
       - name: Build Astro
         run: npm run build

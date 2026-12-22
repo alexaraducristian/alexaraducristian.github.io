@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && npm run build --prefix oneromania0 && npm run build --prefix oneromania1 && npm run build --prefix oneromania2 && node scripts/copy-mockups.mjs",
+    "build": "astro build && npm run build --prefix oneromania0 && npm run build --prefix oneromania1 && npm run build --prefix oneromania2 && npm run build --prefix oneromania4 && node scripts/copy-mockups.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

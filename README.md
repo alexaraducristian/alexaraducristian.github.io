@@ -4,15 +4,16 @@ Static Astro website for [alexavolt.ro](https://www.alexavolt.ro/).
 
 ## ONE România mock-ups
 
-The source for the three mock-ups is in `oneromania0/`, `oneromania1/` and `oneromania2/`. The main build compiles them and includes them at `/oneromania0/`, `/oneromania1/` and `/oneromania2/`. GitHub Actions installs their dependencies and publishes the combined site on each push to `main`.
+The source for the four mock-ups is in `oneromania0/`, `oneromania1/`, `oneromania2/` and `oneromania4/`. The main build compiles them and includes them at the corresponding paths. GitHub Actions installs their dependencies and publishes the combined site on each push to `main`.
 
-For a local production build, use Node.js 22.23.4 or newer and install all four projects' dependencies first:
+For a local production build, use Node.js 22.23.4 or newer and install all five projects' dependencies first:
 
 ```sh
 npm install --legacy-peer-deps
 npm ci --prefix oneromania0
 npm ci --prefix oneromania1
 npm ci --prefix oneromania2
+npm ci --prefix oneromania4
 npm run build
 ```
 
