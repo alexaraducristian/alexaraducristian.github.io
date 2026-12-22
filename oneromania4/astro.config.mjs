@@ -8,7 +8,7 @@ export default defineConfig({
   vite: {
     server: {
       fs: {
-        allow: [fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('../src/assets/images/Evaluator-Iasi-2048x1148.jpg', import.meta.url))],
+        allow: [fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('../src/assets/images/Evaluator-Iasi-2048x1148.jpg', import.meta.url)), fileURLToPath(new URL('../src/components/OneRomaniaHeroAnimation.astro', import.meta.url))],
       },
     },
   },
