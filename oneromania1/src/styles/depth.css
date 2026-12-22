@@ -8,13 +8,10 @@
   display: block;
   width: 205px;
   height: auto;
-  background: #fff;
 }
 
-.footer-brand {
-  padding: 8px;
-  border-radius: 4px;
-  background: #fff;
+footer .brand-logo {
+  filter: brightness(0) invert(95%);
 }
 
 summary:focus-visible {

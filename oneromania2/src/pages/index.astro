@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/depth.css';
+import logo from '../assets/logo-one.png';
 
 const services = [
   { number: '01', title: 'Proprietăți imobiliare', text: 'Evaluări pentru locuințe, terenuri și proprietăți comerciale sau industriale.', detail: 'Analiza ține cont de proprietate, drepturile evaluate și scopul lucrării.' },
@@ -26,7 +27,7 @@ const services = [
     <a class="skip" href="#continut">Mergi la conținut</a>
     <div class="topline"><span>ANALIZĂ. CLARITATE. ÎNCREDERE.</span><a href="#contact">Luați legătura cu noi <span aria-hidden="true">↗</span></a></div>
     <header class="header">
-      <a class="brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src="https://oneromania.ro/wp-content/uploads/2026/12/logo-mockup1.jpg" width="1056" height="292" alt="Evaluatori One Romania — evaluare și consultanță" /></a>
+      <a class="brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="Evaluatori One Romania — evaluare și consultanță" /></a>
       <nav aria-label="Navigare principală"><a href="#servicii">Servicii</a><a href="#despre">Despre abordare</a><a href="#proces">Cum lucrăm</a></nav>
       <a class="nav-cta" href="#contact">Solicită o ofertă <span aria-hidden="true">↗</span></a>
     </header>
@@ -41,6 +42,6 @@ const services = [
       <section class="process section" id="proces"><div class="section-top"><div><p class="overline"><span></span> CUM LUCRĂM</p><h2>Un parcurs clar,<br /><em>pas cu pas.</em></h2></div><p>De la prima discuție până la documentația convenită, știți ce urmează și de ce este important.</p></div><div class="process-grid"><article><span>01 / DISCUTĂM</span><h3>Înțelegem solicitarea</h3><p>Ne spuneți ce doriți să analizați și în ce scop veți folosi rezultatul.</p></article><article><span>02 / DEFINIM</span><h3>Stabilim detaliile</h3><p>Clarificăm serviciul, informațiile necesare, termenul și oferta.</p></article><article><span>03 / ANALIZĂM</span><h3>Construim perspectiva</h3><p>Realizăm analiza corespunzătoare lucrării și transmitem rezultatul convenit.</p></article></div></section>
       <section class="cta" id="contact"><div><p class="overline"><span></span> CONTACT</p><h2>Ce decizie aveți<br /><em>în față?</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="button button-cream" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div><span class="cta-deco" aria-hidden="true">O.</span></section>
     </main>
-    <footer><a class="brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src="https://oneromania.ro/wp-content/uploads/2026/12/logo-mockup1.jpg" width="1056" height="292" alt="Evaluatori One Romania — evaluare și consultanță" /></a><p>O perspectivă clară asupra valorii.</p><nav aria-label="Navigare subsol"><a href="#servicii">Servicii</a><a href="#proces">Cum lucrăm</a><a href="#contact">Contact</a></nav><small>© {new Date().getFullYear()} ONE România</small></footer>
+    <footer><a class="brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="Evaluatori One Romania — evaluare și consultanță" /></a><p>O perspectivă clară asupra valorii.</p><nav aria-label="Navigare subsol"><a href="#servicii">Servicii</a><a href="#proces">Cum lucrăm</a><a href="#contact">Contact</a></nav><small>© {new Date().getFullYear()} ONE România</small></footer>
   </body>
 </html>
