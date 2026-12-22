@@ -12,4 +12,4 @@ npm run build
 
 Site-ul este publicat la `https://www.alexavolt.ro/oneromania1/` împreună cu site-ul principal. După instalarea dependențelor conform README-ului principal, build-ul de la rădăcina depozitului compilează automat această variantă. Un push în `main` declanșează publicarea întregului site.
 
-Solicitările sunt direcționate către site-ul existent ONE România, unde pagina de ofertă nu afișează momentan un formular, iar datele de contact sunt provizorii. Înlocuiți destinația cu un canal verificat înainte de lansarea comercială. Textele și serviciile trebuie validate de companie.
+Navigarea și detaliile serviciilor sunt interne. Secțiunea de contact este demonstrativă și nu transmite solicitări; configurați un canal verificat înainte de lansarea comercială. Logo-ul este încărcat de pe site-ul ONE România. Textele și serviciile trebuie validate de companie.
