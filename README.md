@@ -2,6 +2,10 @@
 
 Static Astro website for [alexavolt.ro](https://www.alexavolt.ro/).
 
+## ONE România mock-ups
+
+The static builds in `public/oneromania1/` and `public/oneromania2/` are published with this site at `/oneromania1/` and `/oneromania2/`. Their source is maintained in the separate `oneromania1` and `oneromania2` repositories. After changing either mock-up, run `npm ci` and `npm run build` in that repository, replace the corresponding `public/oneromaniaN/` directory here with its `dist/` contents, and push this repository. A push to a mock-up repository alone does not update the published site.
+
 ## Design and content
 
 - Shared colours, typography, buttons, responsive navigation and contact controls live in [global.css](src/styles/global.css). Existing blue Tailwind utilities map to the green brand palette so articles and service pages stay consistent.
