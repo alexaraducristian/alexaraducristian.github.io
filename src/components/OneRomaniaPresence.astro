@@ -1,0 +1,38 @@
+---
+interface Props {
+  accent: string;
+  background: string;
+}
+
+const { accent, background } = Astro.props;
+---
+
+<section class="presence" style={`--presence-accent: ${accent}; --presence-background: ${background}`} aria-labelledby="prezenta-titlu">
+  <div class="presence-inner">
+    <div class="presence-copy">
+      <h2 id="prezenta-titlu">ONE Romania - <em>prezenta strategica</em></h2>
+      <ul class="county-list">
+        <li>Suceava</li><li>Botoșani</li><li>Iași</li><li>Neamț</li><li>Vaslui</li>
+      </ul>
+    </div>
+    <figure class="map-panel">
+      <img src={`${import.meta.env.BASE_URL}harta-romania.svg`} width="800" height="560" alt="Hartă stilizată a României, cu județele Suceava, Botoșani, Iași, Neamț și Vaslui evidențiate." />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .presence { padding: 85px 0 0; }
+  .presence-inner { width: min(1200px, 84%); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: 50px; }
+  .presence-copy h2 { margin: 0 0 24px; font-size: clamp(2.1rem, 3.8vw, 3.7rem); line-height: 1.12; overflow-wrap: anywhere; }
+  .presence-copy h2 em { color: var(--presence-accent); }
+  .county-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .county-list li { padding: 8px 12px; border-radius: 9px; color: var(--presence-accent); background: var(--presence-background); font-size: .85rem; font-weight: 700; }
+  .map-panel { min-width: 0; margin: 0; padding: 24px; border-radius: 24px; background: #fff; }
+  .map-panel img { display: block; width: 100%; height: auto; }
+  @media (max-width: 650px) {
+    .presence { padding-top: 68px; }
+    .presence-inner { width: calc(100% - 36px); grid-template-columns: 1fr; gap: 30px; }
+    .map-panel { padding: 14px; }
+  }
+</style>

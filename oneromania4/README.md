@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Fotografiile echipei și siglele sunt substituenți. Pentru înlocuire, adăugați imaginile în `public/` și actualizați listele `members` și `partners` din `src/pages/echipa.astro` și `src/pages/index.astro`, inclusiv descrierile alternative. Imaginea principală este importată din `../src/assets/images/Evaluator-Iasi-2048x1148.jpg`.
+Fotografiile echipei sunt substituenți. Pentru înlocuire, adăugați imaginile în `public/` și actualizați lista `members` din `src/pages/echipa.astro`. Siglele demonstrative sunt în `public/brands/`, iar lista și descrierile alternative sunt în `../src/components/OneRomaniaInstitutionLogos.astro`; colaborările trebuie confirmate. Imaginea principală este importată din `../src/assets/images/Evaluator-Iasi-2048x1148.jpg`.
 
 Imaginea principală se deplasează și se mărește alternativ; animația poate fi pusă pe pauză și este dezactivată când este preferată mișcarea redusă.
 

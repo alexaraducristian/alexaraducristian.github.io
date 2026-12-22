@@ -1,0 +1,87 @@
+---
+const logos = [
+  { file: 'agricover', name: 'Agricover' },
+  { file: 'alpha-bank', name: 'Alpha Bank' },
+  { file: 'anaf', name: 'ANAF' },
+  { file: 'asf', name: 'Autoritatea de Supraveghere Financiară' },
+  { file: 'gont-panait', name: 'Gont, Panait și Asociații' },
+  { file: 'brci', name: 'Banca Română de Credite și Investiții' },
+  { file: 'brd', name: 'BRD' },
+  { file: 'bt-leasing', name: 'BT Leasing' },
+  { file: 'credit-agricole', name: 'Crédit Agricole' },
+  { file: 'capital-leasing', name: 'Capital Leasing' },
+  { file: 'cec-bank', name: 'CEC Bank' },
+  { file: 'credit-europe-bank', name: 'Credit Europe Bank' },
+  { file: 'efi', name: 'EFI' },
+  { file: 'fgc', name: 'Fondul de Garantare și Creditare' },
+  { file: 'garanti-bank', name: 'Garanti Bank' },
+  { file: 'rocredit', name: 'RoCredit' },
+  { file: 'sigla-s', name: 'Siglă stilizată în formă de S' },
+  { file: 'techventures-bank', name: 'TechVentures Bank' },
+  { file: 'transilvania-leasing', name: 'Transilvania Leasing & Credit' },
+  { file: 'vista-bank', name: 'Vista Bank' },
+];
+---
+
+<ul class="institution-grid" aria-label="Sigle ale instituțiilor">
+  {logos.map(({ file, name }) => (
+    <li class="institution-logo">
+      <img src={`${import.meta.env.BASE_URL}brands/${file}.webp`} alt={name} width="354" height="158" loading="lazy" decoding="async" />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .institution-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding: 0;
+    margin: 28px 0 0;
+    list-style: none;
+  }
+
+  .institution-logo {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dfe5e3;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .institution-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (hover: hover) {
+    .institution-logo img {
+      filter: grayscale(1);
+      transition: filter .25s ease;
+    }
+
+    .institution-logo:hover img {
+      filter: none;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .institution-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .institution-logo {
+      padding: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .institution-logo img {
+      transition: none;
+    }
+  }
+</style>

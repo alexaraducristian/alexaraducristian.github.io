@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import heroImage from '../../../src/assets/images/Evaluator-Iasi-2048x1148.jpg';
+import InstitutionLogos from '../../../src/components/OneRomaniaInstitutionLogos.astro';
+import Experience from '../../../src/components/OneRomaniaExperience.astro';
+import Presence from '../../../src/components/OneRomaniaPresence.astro';
 
 const base = import.meta.env.BASE_URL;
 const services = [
@@ -10,12 +13,6 @@ const services = [
   { number: '04', title: 'Expertize tehnice', text: 'Analiza aspectelor tehnice relevante, adaptată naturii bunului și scopului solicitat.' },
   { number: '05', title: 'Consultanță juridică', text: 'Sprijin pentru aspecte juridice, prin profesioniști autorizați și în baza unui mandat distinct.' },
   { number: '06', title: 'Insolvență și restructurare', text: 'Orientare în situații complexe, cu implicarea practicienilor autorizați, potrivit mandatului.' },
-];
-const partners = [
-  { name: 'Loc pentru siglă 1', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 2', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 3', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 4', image: 'placeholder-logo.svg', alt: '' },
 ];
 ---
 
@@ -39,6 +36,8 @@ const partners = [
     <div class="container strip-grid"><p>O ABORDARE PERSONALIZATĂ</p><h2>Fiecare evaluare pornește de la <em>contextul potrivit.</em></h2><a href="#abordare">Cum lucrăm <span aria-hidden="true">↗</span></a></div>
   </section>
 
+  <Experience accent="#26455a" background="#e6eeed" />
+
   <section class="section" id="servicii">
     <div class="container">
       <div class="section-heading"><div><p class="eyebrow"><span></span> ARII DE EXPERTIZĂ</p><h2>Servicii construite<br /><em>în jurul nevoilor tale.</em></h2></div><p>De la bunuri individuale la afaceri, alegem cadrul de analiză potrivit fiecărei solicitări.</p></div>
@@ -53,9 +52,11 @@ const partners = [
     </div>
   </section>
 
+  <Presence accent="#26455a" background="#e6eeed" />
+
   <section class="section team-section"><div class="container team-panel"><div><p class="eyebrow"><span></span> OAMENII DIN SPATELE ANALIZEI</p><h2>O echipă, mai multe <em>perspective.</em></h2><p>Descoperă pagina dedicată oamenilor care contribuie la fiecare lucrare.</p></div><a class="button" href={`${base}echipa/`}>Cunoaște echipa <span aria-hidden="true">→</span></a></div></section>
 
-  <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="muted">Spațiu demonstrativ pentru siglele instituțiilor.</p><div class="partner-grid">{partners.map((partner) => <div class="partner-slot"><img src={`${base}${partner.image}`} alt={partner.alt} width="160" height="80" /><span>{partner.name}</span></div>)}</div></div></section>
+  <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="muted">Sigle afișate demonstrativ; colaborările trebuie confirmate.</p><InstitutionLogos /></div></section>
 
   <section class="contact" id="contact"><div class="container contact-inner"><div><p class="eyebrow light-eyebrow"><span></span> CONTACT</p><h2>Ai o întrebare despre <em>valoare?</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="outline-link" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div></div></section>
 </Layout>

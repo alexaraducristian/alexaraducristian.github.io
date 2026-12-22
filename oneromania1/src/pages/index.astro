@@ -4,6 +4,9 @@ import '../styles/depth.css';
 import logo from '../assets/logo-one.png';
 import heroImage from '../../../src/assets/images/Evaluator-Iasi-2048x1148.jpg';
 import HeroAnimation from '../../../src/components/OneRomaniaHeroAnimation.astro';
+import InstitutionLogos from '../../../src/components/OneRomaniaInstitutionLogos.astro';
+import Experience from '../../../src/components/OneRomaniaExperience.astro';
+import Presence from '../../../src/components/OneRomaniaPresence.astro';
 
 const services = [
   { number: '01', title: 'Bunuri imobile', text: 'Apartamente, terenuri, proprietăți comerciale și industriale, analizate în raport cu scopul evaluării.', detail: 'Analiza are în vedere proprietatea, drepturile evaluate și informațiile relevante pentru scopul lucrării.' },
@@ -12,12 +15,6 @@ const services = [
   { number: '04', title: 'Expertize tehnice', text: 'O perspectivă specializată asupra caracteristicilor tehnice relevante pentru valoarea unui activ.', detail: 'Lucrarea este adaptată bunului analizat și competențelor profesionale necesare.' },
   { number: '05', title: 'Consultanță juridică', text: 'Sprijin pentru aspecte juridice legate de patrimoniu și tranzacții, prin profesioniști autorizați.', detail: 'Serviciul se desfășoară prin profesioniști abilitați, în condițiile unui mandat distinct.' },
   { number: '06', title: 'Insolvență și restructurare', text: 'Orientare în situații complexe, cu implicarea practicienilor autorizați, în condițiile mandatului.', detail: 'Etapele și responsabilitățile sunt stabilite potrivit situației și procedurii aplicabile.' },
-];
-const partners = [
-  { name: 'Loc pentru siglă 1', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 2', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 3', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 4', image: 'placeholder-logo.svg', alt: '' },
 ];
 ---
 
@@ -51,6 +48,7 @@ const partners = [
         </div>
         <HeroAnimation background="#102d28e8" />
       </section>
+      <Experience accent="#285948" background="#e5eee7" />
       <section class="section services" id="servicii">
         <div class="section-heading"><div><p class="eyebrow dark-eyebrow"><span></span> CE FACEM</p><h2>Expertiză pentru<br /><em>fiecare perspectivă.</em></h2></div><p>De la un bun individual la o afacere întreagă, alegem abordarea potrivită întrebării pe care o aveți.</p></div>
         <div class="service-grid">
@@ -61,8 +59,9 @@ const partners = [
         <div class="approach-copy"><p class="eyebrow"><span></span> ABORDAREA NOASTRĂ</p><h2>Mai mult decât<br /><em>o cifră.</em></h2><p>O evaluare utilă începe cu înțelegerea scopului. Analizăm informațiile relevante, particularitățile activului și contextul în care va fi folosit rezultatul.</p><div class="principle"><span>01</span><div><h3>Claritate de la început</h3><p>Definim împreună obiectul lucrării și pașii necesari.</p></div></div><div class="principle"><span>02</span><div><h3>Competențe potrivite</h3><p>Fiecare serviciu este abordat în limitele responsabilității profesionale.</p></div></div><div class="principle"><span>03</span><div><h3>Concluzii în context</h3><p>Explicăm ipotezele și limitele relevante pentru lucrare.</p></div></div></div>
       </section>
       <section class="section process" id="proces"><div class="section-heading"><div><p class="eyebrow dark-eyebrow"><span></span> UN PROCES TRANSPARENT</p><h2>De la întrebare<br /><em>la claritate.</em></h2></div><p>O colaborare bine construită începe cu o conversație și continuă cu pași pe care îi înțelegeți.</p></div><div class="steps"><article><span>01</span><h3>Ne spuneți ce aveți nevoie</h3><p>Discutăm despre activ, scop și informațiile disponibile.</p></article><article><span>02</span><h3>Stabilim cadrul</h3><p>Clarificăm serviciul, documentele, termenul și oferta.</p></article><article><span>03</span><h3>Analizăm și explicăm</h3><p>Realizăm lucrarea convenită și discutăm rezultatul în context.</p></article></div></section>
+      <Presence accent="#285948" background="#e5eee7" />
       <section class="section team-intro"><div><p class="eyebrow dark-eyebrow"><span></span> ECHIPA</p><h2>Oamenii din spatele <em>analizei.</em></h2><p>Descoperă spațiul dedicat echipei noastre.</p></div><a class="button button-primary" href={`${import.meta.env.BASE_URL}echipa/`}>Cunoaște echipa <span aria-hidden="true">↗</span></a></section>
-      <section class="section partners"><p class="eyebrow dark-eyebrow"><span></span> PARTENERI ȘI CLIENȚI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="placeholder-note">Spațiu demonstrativ pentru siglele instituțiilor.</p><div class="partner-grid">{partners.map((partner) => <div class="partner-slot"><img src={`${import.meta.env.BASE_URL}${partner.image}`} alt={partner.alt} width="160" height="80" /><span>{partner.name}</span></div>)}</div></section>
+      <section class="section partners"><p class="eyebrow dark-eyebrow"><span></span> PARTENERI ȘI CLIENȚI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="placeholder-note">Sigle afișate demonstrativ; colaborările trebuie confirmate.</p><InstitutionLogos /></section>
       <section class="contact" id="contact"><div><p class="eyebrow"><span></span> CONTACT</p><h2>O decizie bună începe<br /><em>cu o întrebare.</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="button button-light" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div></section>
     </main>
     <footer><a class="brand footer-brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="Evaluatori One Romania — evaluare și consultanță" /></a><p>Perspectivă clară pentru decizii importante.</p><div><a href="#servicii">Servicii</a><a href={`${import.meta.env.BASE_URL}echipa/`}>Echipa</a><a href="#contact">Contact</a></div><small>© {new Date().getFullYear()} ONE România</small></footer>

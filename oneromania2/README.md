@@ -14,8 +14,10 @@ Site-ul este publicat la `https://www.alexavolt.ro/oneromania2/` împreună cu s
 
 Navigarea și detaliile serviciilor sunt interne. Secțiunea de contact este demonstrativă și nu transmite solicitări; configurați un canal verificat înainte de lansarea comercială. Logo-ul este stocat local, cu fundal transparent și culori adaptate temei. Textele și serviciile trebuie validate de companie.
 
-Fotografiile echipei și siglele instituțiilor sunt substituenți demonstrativi. Pentru înlocuire, adăugați imaginile în `public/` și actualizați listele `members` și `partners` din `src/pages/echipa.astro` și `src/pages/index.astro`, inclusiv descrierile alternative.
+Fotografiile echipei sunt substituenți demonstrativi. Pentru înlocuire, adăugați imaginile în `public/` și actualizați lista `members` din `src/pages/echipa.astro`. Siglele demonstrative sunt în `public/brands/`, iar lista și descrierile alternative sunt în `../src/components/OneRomaniaInstitutionLogos.astro`; colaborările trebuie confirmate.
 
 Imaginea principală este importată din `../src/assets/images/Evaluator-Iasi-2048x1148.jpg`.
 
 Imaginea principală se deplasează și se mărește alternativ; animația poate fi pusă pe pauză și este dezactivată când este preferată mișcarea redusă.
+
+Indicatorii din `../src/components/OneRomaniaExperience.astro` sunt demonstrativi și trebuie înlocuiți numai cu date verificate. Harta este ilustrativă și nu confirmă aria de activitate; `public/harta-romania.svg` adaptează datele [Natural Earth 1:10m](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), aflate în domeniul public.

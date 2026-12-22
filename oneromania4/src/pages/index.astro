@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import heroImage from '../../../src/assets/images/Evaluator-Iasi-2048x1148.jpg';
 import HeroAnimation from '../../../src/components/OneRomaniaHeroAnimation.astro';
+import InstitutionLogos from '../../../src/components/OneRomaniaInstitutionLogos.astro';
 
 const base = import.meta.env.BASE_URL;
 const services = [
@@ -11,12 +12,6 @@ const services = [
   { number: '04', title: 'Expertize tehnice', text: 'Analiza aspectelor tehnice relevante, adaptată naturii bunului și scopului solicitat.' },
   { number: '05', title: 'Consultanță juridică', text: 'Sprijin pentru aspecte juridice, prin profesioniști autorizați și în baza unui mandat distinct.' },
   { number: '06', title: 'Insolvență și restructurare', text: 'Orientare în situații complexe, cu implicarea practicienilor autorizați, potrivit mandatului.' },
-];
-const partners = [
-  { name: 'Loc pentru siglă 1', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 2', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 3', image: 'placeholder-logo.svg', alt: '' },
-  { name: 'Loc pentru siglă 4', image: 'placeholder-logo.svg', alt: '' },
 ];
 const indicators = [
   { value: 30, suffix: '+', label: 'ani de experiență' },
@@ -89,36 +84,11 @@ const indicators = [
 
   <section class="section team-section"><div class="container team-panel"><div><p class="eyebrow"><span></span> OAMENII DIN SPATELE ANALIZEI</p><h2>O echipă, mai multe <em>perspective.</em></h2><p>Descoperă pagina dedicată oamenilor care contribuie la fiecare lucrare.</p></div><a class="button" href={`${base}echipa/`}>Cunoaște echipa <span aria-hidden="true">→</span></a></div></section>
 
-  <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="muted">Spațiu demonstrativ pentru siglele instituțiilor.</p><div class="partner-grid">{partners.map((partner) => <div class="partner-slot"><img src={`${base}${partner.image}`} alt={partner.alt} width="160" height="80" /><span>{partner.name}</span></div>)}</div></div></section>
+  <section class="section partners"><div class="container"><p class="eyebrow"><span></span> COLABORĂRI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="muted">Sigle afișate demonstrativ; colaborările trebuie confirmate.</p><InstitutionLogos /></div></section>
 
   <section class="contact" id="contact"><div class="container contact-inner"><div><p class="eyebrow light-eyebrow"><span></span> CONTACT</p><h2>Ai o întrebare despre <em>valoare?</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="outline-link" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div></div></section>
 </Layout>
 
 <script>
-  const counters = document.querySelectorAll<HTMLElement>('[data-counter]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        const counter = entry.target;
-        if (!(counter instanceof HTMLElement)) continue;
-        const target = Number(counter.dataset.counter);
-        if (!Number.isFinite(target) || target < 0) {
-          console.error('Indicator demonstrativ invalid:', counter.dataset.counter);
-          continue;
-        }
-        const startedAt = performance.now();
-        const update = (now: number) => {
-          const progress = reducedMotion.matches ? 1 : Math.min((now - startedAt) / 1400, 1);
-          counter.textContent = String(Math.round(target * (1 - (1 - progress) ** 3)));
-          if (progress < 1) requestAnimationFrame(update);
-        };
-        requestAnimationFrame(update);
-      }
-    }, { threshold: 0.3 });
-    counters.forEach((counter) => observer.observe(counter));
-  }
+  import '../../../src/scripts/one-romania-counters';
 </script>
