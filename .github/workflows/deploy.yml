@@ -28,6 +28,11 @@ jobs:
         # Am păstrat flag-ul pentru a evita erorile de compatibilitate Astro 6 / Tailwind
         run: npm install --legacy-peer-deps
 
+      - name: Install mock-up dependencies
+        run: |
+          npm ci --prefix oneromania1
+          npm ci --prefix oneromania2
+
       - name: Build Astro
         run: npm run build
 

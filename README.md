@@ -4,7 +4,18 @@ Static Astro website for [alexavolt.ro](https://www.alexavolt.ro/).
 
 ## ONE România mock-ups
 
-The static builds in `public/oneromania1/` and `public/oneromania2/` are published with this site at `/oneromania1/` and `/oneromania2/`. Their source is maintained in the separate `oneromania1` and `oneromania2` repositories. After changing either mock-up, run `npm ci` and `npm run build` in that repository, replace the corresponding `public/oneromaniaN/` directory here with its `dist/` contents, and push this repository. A push to a mock-up repository alone does not update the published site.
+The source for the two mock-ups is in `oneromania1/` and `oneromania2/`. The main build compiles both and includes them at `/oneromania1/` and `/oneromania2/`. GitHub Actions installs their dependencies and publishes the combined site on each push to `main`.
+
+For a local production build, use Node.js 22.23.4 or newer and install all three projects' dependencies first:
+
+```sh
+npm install --legacy-peer-deps
+npm ci --prefix oneromania1
+npm ci --prefix oneromania2
+npm run build
+```
+
+Use `npm run preview` to view the combined build. The main development server does not build the mock-ups; run `npm run dev` inside either mock-up directory to work on it separately.
 
 ## Design and content
 
