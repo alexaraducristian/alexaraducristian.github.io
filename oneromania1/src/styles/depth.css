@@ -174,6 +174,158 @@ summary:focus-visible {
   background: linear-gradient(110deg, #c0d0bb, #a5bda9);
 }
 
+.hero {
+  display: block;
+  min-height: 0;
+}
+
+.hero-content {
+  max-width: 1000px;
+  padding: 95px 8%;
+}
+
+.approach {
+  display: block;
+}
+
+.approach-copy {
+  padding: 80px 8%;
+}
+
+.section {
+  padding: 85px 8%;
+}
+
+.header-cta,
+.button,
+.contact .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  border: 0;
+  border-radius: 5px;
+  padding: 16px 21px;
+  background: #f0bc5e;
+  color: #18392e;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #c38d39;
+}
+
+.header-cta span {
+  margin-left: 0;
+}
+
+.header-cta:hover,
+.button:hover,
+.contact .button:hover {
+  background: #ffd383;
+}
+
+.service-card,
+.steps article {
+  box-shadow: 0 4px 15px #1c3e3014;
+}
+
+.team-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  background: #e6eee3;
+}
+
+.team-intro p:not(.eyebrow),
+.team-lead,
+.placeholder-note {
+  max-width: 600px;
+  color: #52665a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.partners {
+  background: #f7f8f2;
+}
+
+.partner-grid,
+.people-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.partner-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.partner-slot,
+.person-card {
+  border: 1px solid #d5e0d4;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.partner-slot {
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: #52665a;
+  font-size: 12px;
+  text-align: center;
+}
+
+.partner-slot img {
+  width: 100%;
+  max-width: 160px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.team-page h1 {
+  margin: 0;
+  font: 400 clamp(40px, 4.2vw, 62px)/1.1 "DM Serif Display", Georgia, serif;
+}
+
+.team-page h1 em {
+  color: #768d7c;
+}
+
+.people-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 36px;
+}
+
+.person-card {
+  overflow: hidden;
+}
+
+.person-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  object-fit: cover;
+}
+
+.person-card div {
+  padding: 20px;
+}
+
+.person-card h2 {
+  margin: 0 0 8px;
+  font: 24px "DM Serif Display", Georgia, serif;
+}
+
+.person-card p {
+  margin: 0;
+  color: #52665a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .service-card,
   .button {
@@ -191,6 +343,22 @@ summary:focus-visible {
 }
 
 @media (max-width: 560px) {
+  .team-intro {
+    display: block;
+  }
+
+  .team-intro .button {
+    margin-top: 18px;
+  }
+
+  .partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+
   .brand-logo {
     width: 145px;
   }

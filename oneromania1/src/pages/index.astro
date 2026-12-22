@@ -11,6 +11,12 @@ const services = [
   { number: '05', title: 'Consultanță juridică', text: 'Sprijin pentru aspecte juridice legate de patrimoniu și tranzacții, prin profesioniști autorizați.', detail: 'Serviciul se desfășoară prin profesioniști abilitați, în condițiile unui mandat distinct.' },
   { number: '06', title: 'Insolvență și restructurare', text: 'Orientare în situații complexe, cu implicarea practicienilor autorizați, în condițiile mandatului.', detail: 'Etapele și responsabilitățile sunt stabilite potrivit situației și procedurii aplicabile.' },
 ];
+const partners = [
+  { name: 'Loc pentru siglă 1', image: 'placeholder-logo.svg', alt: '' },
+  { name: 'Loc pentru siglă 2', image: 'placeholder-logo.svg', alt: '' },
+  { name: 'Loc pentru siglă 3', image: 'placeholder-logo.svg', alt: '' },
+  { name: 'Loc pentru siglă 4', image: 'placeholder-logo.svg', alt: '' },
+];
 ---
 
 <!doctype html>
@@ -28,7 +34,7 @@ const services = [
     <header class="header">
       <a class="brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="Evaluatori One Romania — evaluare și consultanță" /></a>
       <nav aria-label="Navigare principală">
-        <a href="#servicii">Servicii</a><a href="#abordare">Abordare</a><a href="#proces">Cum lucrăm</a>
+        <a href="#servicii">Servicii</a><a href="#proces">Cum lucrăm</a><a href={`${import.meta.env.BASE_URL}echipa/`}>Echipa</a>
       </nav>
       <a class="header-cta" href="#contact">Solicită o ofertă <span aria-hidden="true">↗</span></a>
     </header>
@@ -38,16 +44,9 @@ const services = [
           <p class="eyebrow"><span></span> EVALUARE & CONSULTANȚĂ</p>
           <h1>Valoarea începe cu <em>perspectiva potrivită.</em></h1>
           <p class="hero-copy">Fiecare activ are o poveste. O analizăm în context, pentru ca următoarea dumneavoastră decizie să pornească de la o imagine clară.</p>
-          <div class="actions"><a class="button button-light" href="#contact">Să discutăm <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="#servicii">Descoperă serviciile <span aria-hidden="true">↓</span></a></div>
-          <div class="hero-note"><span class="asterisk">✳</span><p>CLARITATE ÎN ANALIZĂ<br /><strong>Încredere în decizie.</strong></p></div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-grid"></div><div class="art-sun"></div><div class="art-building building-back"></div><div class="art-building building-front"></div>
-          <div class="art-label"><span>O PERSPECTIVĂ</span><strong>mai clară.</strong><span>ONE ROMÂNIA / 01</span></div>
-          <div class="art-index">01 — 06</div>
+          <div class="actions"><a class="button button-light" href="#contact">Solicită o ofertă <span aria-hidden="true">↗</span></a><a class="text-link light-link" href="#servicii">Descoperă serviciile <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
-      <div class="ticker" aria-label="Domenii de activitate"><span>EVALUARE IMOBILIARĂ</span><i>✳</i><span>ACTIVE ȘI ECHIPAMENTE</span><i>✳</i><span>ÎNTREPRINDERI</span><i>✳</i><span>CONSULTANȚĂ</span></div>
       <section class="section services" id="servicii">
         <div class="section-heading"><div><p class="eyebrow dark-eyebrow"><span></span> CE FACEM</p><h2>Expertiză pentru<br /><em>fiecare perspectivă.</em></h2></div><p>De la un bun individual la o afacere întreagă, alegem abordarea potrivită întrebării pe care o aveți.</p></div>
         <div class="service-grid">
@@ -55,12 +54,13 @@ const services = [
         </div>
       </section>
       <section class="approach" id="abordare">
-        <div class="approach-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-center">ONE<span>ROMÂNIA</span></div><span class="orbit-caption">PERSPECTIVE DIFERITE.<br />O IMAGINE MAI CLARĂ.</span></div>
         <div class="approach-copy"><p class="eyebrow"><span></span> ABORDAREA NOASTRĂ</p><h2>Mai mult decât<br /><em>o cifră.</em></h2><p>O evaluare utilă începe cu înțelegerea scopului. Analizăm informațiile relevante, particularitățile activului și contextul în care va fi folosit rezultatul.</p><div class="principle"><span>01</span><div><h3>Claritate de la început</h3><p>Definim împreună obiectul lucrării și pașii necesari.</p></div></div><div class="principle"><span>02</span><div><h3>Competențe potrivite</h3><p>Fiecare serviciu este abordat în limitele responsabilității profesionale.</p></div></div><div class="principle"><span>03</span><div><h3>Concluzii în context</h3><p>Explicăm ipotezele și limitele relevante pentru lucrare.</p></div></div></div>
       </section>
       <section class="section process" id="proces"><div class="section-heading"><div><p class="eyebrow dark-eyebrow"><span></span> UN PROCES TRANSPARENT</p><h2>De la întrebare<br /><em>la claritate.</em></h2></div><p>O colaborare bine construită începe cu o conversație și continuă cu pași pe care îi înțelegeți.</p></div><div class="steps"><article><span>01</span><h3>Ne spuneți ce aveți nevoie</h3><p>Discutăm despre activ, scop și informațiile disponibile.</p></article><article><span>02</span><h3>Stabilim cadrul</h3><p>Clarificăm serviciul, documentele, termenul și oferta.</p></article><article><span>03</span><h3>Analizăm și explicăm</h3><p>Realizăm lucrarea convenită și discutăm rezultatul în context.</p></article></div></section>
+      <section class="section team-intro"><div><p class="eyebrow dark-eyebrow"><span></span> ECHIPA</p><h2>Oamenii din spatele <em>analizei.</em></h2><p>Descoperă spațiul dedicat echipei noastre.</p></div><a class="button button-primary" href={`${import.meta.env.BASE_URL}echipa/`}>Cunoaște echipa <span aria-hidden="true">↗</span></a></section>
+      <section class="section partners"><p class="eyebrow dark-eyebrow"><span></span> PARTENERI ȘI CLIENȚI</p><h2>Instituții și <em>colaboratori.</em></h2><p class="placeholder-note">Spațiu demonstrativ pentru siglele instituțiilor.</p><div class="partner-grid">{partners.map((partner) => <div class="partner-slot"><img src={`${import.meta.env.BASE_URL}${partner.image}`} alt={partner.alt} width="160" height="80" /><span>{partner.name}</span></div>)}</div></section>
       <section class="contact" id="contact"><div><p class="eyebrow"><span></span> CONTACT</p><h2>O decizie bună începe<br /><em>cu o întrebare.</em></h2></div><div><p>Aceasta este o variantă demonstrativă. Datele de contact și solicitările de ofertă vor fi disponibile după configurare.</p><a class="button button-light" href="#servicii">Explorează serviciile <span aria-hidden="true">↑</span></a></div></section>
     </main>
-    <footer><a class="brand footer-brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="Evaluatori One Romania — evaluare și consultanță" /></a><p>Perspectivă clară pentru decizii importante.</p><div><a href="#servicii">Servicii</a><a href="#abordare">Abordare</a><a href="#contact">Contact</a></div><small>© {new Date().getFullYear()} ONE România</small></footer>
+    <footer><a class="brand footer-brand" href="#acasa" aria-label="ONE România — acasă"><img class="brand-logo" src={logo.src} width={logo.width} height={logo.height} alt="Evaluatori One Romania — evaluare și consultanță" /></a><p>Perspectivă clară pentru decizii importante.</p><div><a href="#servicii">Servicii</a><a href={`${import.meta.env.BASE_URL}echipa/`}>Echipa</a><a href="#contact">Contact</a></div><small>© {new Date().getFullYear()} ONE România</small></footer>
   </body>
 </html>
